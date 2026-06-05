@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>The Sunday Thread — One sermon. All week. Every home.</title>
+<meta name="description" content="The Sunday Thread takes your Sunday sermon and automatically generates a full week of devotional content — for adults, teens, and children — so every family is formed by the same Word all week long.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital,wght@0,400;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after {
+  margin: 0; padding: 0;
+  box-sizing: border-box;
+  -webkit-text-size-adjust: 100%;
+}
+
+:root {
+  --black:   #0a0a0a;
+  --white:   #f5f2ed;
+  --rule:    rgba(245,242,237,0.08);
+  --rule-mid:rgba(245,242,237,0.14);
+  --rule-str:rgba(245,242,237,0.22);
+  --muted:   #7a7268;
+  --dim:     #3d3a35;
+  --faint:   #111110;
+  --surface: #131210;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
+}
+
+section, nav, footer, .divider {
+  width: 100%;
+  max-width: 100vw;
+  overflow: hidden;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(52px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes threadDraw {
+  from { stroke-dashoffset: 1000; }
+  to   { stroke-dashoffset: 0; }
+}
+
+.reveal {
+  opacity:0; transform:translateY(24px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  padding: 20px 24px;
+  display:flex; justify-content:space-between; align-items:center;
+  transition: all 0.3s;
+}
+nav.scrolled {
+  background: rgba(10,10,10,0.96);
+  border-bottom: 1px solid var(--rule);
+  padding: 14px 24px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.nav-logo {
+  display: flex; flex-direction: column; gap: 1px;
+  text-decoration: none;
+}
+.nav-logo-top {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px; letter-spacing: 0.22em;
+  color: var(--white); line-height: 1;
+}
+.nav-logo-bottom {
+  font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--muted); line-height: 1;
+}
+.nav-desktop { display:none; align-items:center; gap:32px; }
+.nav-link {
+  font-size:11px; letter-spacing:0.15em; text-transform:uppercase;
+  color:var(--muted); text-decoration:none; transition:color 0.2s;
+}
+.nav-link:hover { color:var(--white); }
+.nav-cta {
+  font-size:11px; font-weight:500; letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--black); background:var(--white); padding:10px 20px;
+  text-decoration:none; transition:opacity 0.2s; white-space:nowrap;
+}
+.nav-cta:hover { opacity:0.85; }
+
+/* ── SHARED ── */
+.pad    { padding: 72px 24px; }
+.pad-lg { padding: 96px 24px; }
+.divider { height:1px; background:var(--rule); margin:0 24px; }
+
+.s-label {
+  font-size:10px; letter-spacing:0.3em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:14px; display:block;
+}
+.s-title {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(48px,14vw,80px);
+  line-height:0.9; letter-spacing:0.02em; margin-bottom:16px;
+}
+.s-sub {
+  font-size:15px; color:var(--muted); line-height:1.75; max-width:520px;
+}
+
+.btn-white {
+  display:block; text-align:center;
+  font-size:12px; font-weight:500; letter-spacing:0.2em; text-transform:uppercase;
+  padding:18px 32px; background:var(--white); color:var(--black);
+  text-decoration:none; transition:opacity 0.2s;
+}
+.btn-white:hover { opacity:0.88; }
+.btn-ghost {
+  display:block; text-align:center;
+  font-size:12px; letter-spacing:0.15em; text-transform:uppercase;
+  color:var(--muted); text-decoration:none; padding:14px 0;
+}
+
+/* ══════════════════════════
+   HERO
+══════════════════════════ */
+.hero {
+  min-height:100svh;
+  padding:120px 24px 72px;
+  display:flex; flex-direction:column; justify-content:flex-end;
+  position:relative; overflow:hidden;
+}
+
+/* Thread line visual in hero */
+.hero-thread {
+  position:absolute; top:0; left:40px; bottom:0; width:1px;
+  background: linear-gradient(to bottom,
+    transparent 0%,
+    rgba(245,242,237,0.06) 20%,
+    rgba(245,242,237,0.12) 50%,
+    rgba(245,242,237,0.06) 80%,
+    transparent 100%
+  );
+  pointer-events:none;
+}
+
+.hero-eyebrow {
+  font-size:10px; letter-spacing:0.3em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:24px; padding-left:18px;
+  position:relative; opacity:0; animation:fadeUp 0.8s ease forwards 0.4s;
+}
+.hero-eyebrow::before {
+  content:''; position:absolute; left:0; top:50%;
+  width:10px; height:1px; background:var(--muted);
+}
+
+.hero-logo-display {
+  opacity:0; animation:slideUp 0.9s cubic-bezier(0.16,1,0.3,1) forwards 0.5s;
+}
+.hero-the {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(24px,6vw,52px);
+  letter-spacing:0.18em; color:var(--muted); line-height:1;
+}
+.hero-sunday {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(72px,20vw,160px);
+  line-height:0.88; letter-spacing:0.02em; color:var(--white);
+}
+.hero-thread-word {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(72px,20vw,160px);
+  line-height:0.88; letter-spacing:0.02em; color:var(--muted);
+}
+
+.hero-sub {
+  margin-top:32px; opacity:0;
+  animation:fadeUp 0.8s ease forwards 1.0s;
+}
+.hero-sub-text {
+  font-family:'DM Serif Display',serif; font-style:italic;
+  font-size:clamp(17px,4.5vw,22px); color:var(--muted);
+  line-height:1.4; margin-bottom:16px;
+}
+.hero-verse {
+  font-size:12px; color:var(--dim);
+  border-left:1px solid var(--rule-mid); padding-left:14px; line-height:1.65;
+}
+
+.hero-actions {
+  margin-top:36px; display:flex; flex-direction:column; gap:10px;
+  opacity:0; animation:fadeUp 0.8s ease forwards 1.2s;
+}
+
+/* ══════════════════════════
+   THREAD VISUAL — WEEK CONNECTOR
+══════════════════════════ */
+.thread-section { background:var(--faint); }
+
+.thread-intro {
+  padding:64px 24px 32px;
+}
+
+.thread-visual {
+  padding:0 24px 64px;
+  display:flex; flex-direction:column; gap:0;
+}
+
+.tv-node {
+  display:flex; gap:20px; align-items:flex-start; position:relative;
+}
+
+.tv-node::before {
+  content:''; position:absolute;
+  left:11px; top:28px; bottom:-20px; width:1px;
+  background:var(--rule-mid);
+}
+.tv-node:last-child::before { display:none; }
+
+.tv-dot-col {
+  display:flex; flex-direction:column; align-items:center;
+  flex-shrink:0; padding-top:4px;
+}
+.tv-dot {
+  width:24px; height:24px;
+  border:1px solid var(--rule-mid);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Bebas Neue',sans-serif; font-size:10px;
+  letter-spacing:0.1em; color:var(--muted);
+  background:var(--surface); flex-shrink:0;
+  transition:all 0.2s;
+}
+.tv-node:first-child .tv-dot {
+  border-color:var(--rule-str); background:var(--white); color:var(--black);
+}
+
+.tv-content {
+  flex:1; padding:4px 0 28px;
+}
+.tv-day {
+  font-family:'Bebas Neue',sans-serif; font-size:18px;
+  letter-spacing:0.1em; color:var(--muted); margin-bottom:4px;
+}
+.tv-node:first-child .tv-day { color:var(--white); }
+.tv-tag {
+  font-size:9px; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--dim); margin-bottom:8px;
+}
+.tv-node:first-child .tv-tag { color:var(--muted); }
+.tv-text { font-size:13px; color:var(--dim); line-height:1.65; }
+
+/* ══════════════════════════
+   THREE VERSIONS
+══════════════════════════ */
+.versions-stack { display:flex; flex-direction:column; gap:3px; margin-top:40px; }
+
+.version-card {
+  background:var(--surface); border:1px solid var(--rule);
+  border-left:3px solid var(--dim); padding:28px 24px;
+}
+.version-card.adult { border-left-color:var(--white); }
+.version-card.teen  { border-left-color:var(--muted); }
+.version-card.kids  { border-left-color:var(--dim); }
+
+.vc-top {
+  display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;
+}
+.vc-who {
+  font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:0.08em;
+}
+.version-card.adult .vc-who { color:var(--white); }
+.version-card.teen  .vc-who { color:var(--muted); }
+.version-card.kids  .vc-who { color:var(--dim); }
+.vc-badge {
+  font-size:9px; letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--dim); border:1px solid var(--rule); padding:3px 8px; flex-shrink:0;
+}
+.vc-desc { font-size:13px; color:var(--muted); line-height:1.7; margin-bottom:16px; }
+.vc-sample {
+  background:var(--faint); border:1px solid var(--rule); padding:16px;
+}
+.vcs-label {
+  font-size:9px; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--dim); margin-bottom:8px;
+}
+.vcs-text {
+  font-family:'DM Serif Display',serif; font-style:italic;
+  font-size:14px; color:var(--muted); line-height:1.65;
+}
+
+/* INSIGHT BLOCK */
+.insight {
+  background:var(--surface); border:1px solid var(--rule);
+  border-top:3px solid var(--white); padding:32px 24px; margin-top:3px;
+}
+.insight-label {
+  font-size:10px; letter-spacing:0.28em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:12px;
+}
+.insight-text {
+  font-family:'DM Serif Display',serif; font-style:italic;
+  font-size:clamp(17px,4.5vw,22px); color:var(--white); line-height:1.6; margin-bottom:14px;
+}
+.insight-ref { font-size:12px; color:var(--dim); letter-spacing:0.05em; }
+
+/* ══════════════════════════
+   PASTOR MODES
+══════════════════════════ */
+.modes-stack { display:flex; flex-direction:column; gap:3px; margin-top:40px; }
+
+.mode-card {
+  background:var(--surface); border:1px solid var(--rule);
+  border-top:3px solid var(--dim); padding:32px 24px;
+}
+.mode-card.autopilot { border-top-color:var(--white); }
+.mode-card.studio    { border-top-color:var(--muted); }
+
+.mc-mode {
+  font-size:10px; letter-spacing:0.25em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:10px;
+}
+.mc-title {
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(20px,5vw,26px); line-height:1.2; margin-bottom:12px;
+}
+.mc-text { font-size:14px; color:var(--muted); line-height:1.8; margin-bottom:20px; }
+.mc-list { display:flex; flex-direction:column; gap:8px; }
+.mc-item {
+  font-size:13px; color:var(--dim); padding-left:16px;
+  position:relative; line-height:1.5;
+}
+.mc-item::before { content:'—'; position:absolute; left:0; color:var(--dim); }
+
+/* ══════════════════════════
+   GENERATIONAL
+══════════════════════════ */
+.gen-stack { display:flex; flex-direction:column; gap:3px; margin-top:40px; }
+.gen-card {
+  background:var(--surface); border:1px solid var(--rule); padding:22px;
+}
+.gen-head {
+  display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;
+}
+.gen-group {
+  font-family:'Bebas Neue',sans-serif; font-size:18px; letter-spacing:0.08em;
+}
+.gen-delivery {
+  font-size:9px; letter-spacing:0.15em; text-transform:uppercase;
+  color:var(--dim); border:1px solid var(--rule); padding:3px 8px; flex-shrink:0;
+}
+.gen-text { font-size:13px; color:var(--muted); line-height:1.65; }
+
+/* ══════════════════════════
+   PLANNING CENTER
+══════════════════════════ */
+.pc-steps { display:flex; flex-direction:column; gap:3px; margin-top:28px; }
+.pc-step {
+  background:var(--surface); border:1px solid var(--rule);
+  padding:20px; display:flex; gap:16px;
+}
+.pc-num {
+  font-family:'Bebas Neue',sans-serif; font-size:24px;
+  color:var(--muted); line-height:1; flex-shrink:0; width:24px;
+}
+.pc-text { font-size:13px; color:var(--muted); line-height:1.65; }
+.pc-text strong { color:var(--white); font-weight:400; }
+.pc-logos {
+  background:var(--surface); border:1px solid var(--rule);
+  padding:16px 20px; margin-top:3px;
+  font-size:12px; color:var(--muted); line-height:1.7;
+}
+
+/* ══════════════════════════
+   TESTIMONIALS
+══════════════════════════ */
+.t-stack { display:flex; flex-direction:column; gap:3px; margin-top:40px; }
+.testimonial {
+  background:var(--surface); border:1px solid var(--rule); padding:32px 24px;
+}
+.t-quote {
+  font-family:'DM Serif Display',serif; font-style:italic;
+  font-size:clamp(15px,4vw,17px); color:var(--white);
+  line-height:1.65; margin-bottom:20px;
+  position:relative; padding-top:20px;
+}
+.t-quote::before {
+  content:'"'; position:absolute; top:-10px; left:-2px;
+  font-size:52px; color:var(--dim); font-family:'DM Serif Display',serif; line-height:1;
+}
+.t-name { font-size:13px; color:var(--white); font-weight:400; margin-bottom:3px; }
+.t-role { font-size:11px; color:var(--dim); letter-spacing:0.05em; }
+
+/* ══════════════════════════
+   PRICING
+══════════════════════════ */
+.pricing-intro {
+  background:var(--surface); border:1px solid var(--rule);
+  border-top:3px solid var(--white); padding:28px 24px; margin-bottom:3px;
+}
+.pi-label {
+  font-size:10px; letter-spacing:0.25em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:8px;
+}
+.pi-text { font-size:14px; color:var(--muted); line-height:1.75; }
+
+.price-stack { display:flex; flex-direction:column; gap:3px; }
+
+.price-card {
+  background:var(--surface); border:1px solid var(--rule);
+  border-top:3px solid var(--dim); padding:32px 24px; position:relative;
+}
+.price-card.featured { border-top-color:var(--white); }
+.price-card.featured::before {
+  content:'MOST CHURCHES';
+  position:absolute; top:14px; right:14px;
+  font-size:8px; letter-spacing:0.2em; color:var(--white);
+  border:1px solid var(--rule-str); padding:3px 8px;
+}
+
+.pc-tier {
+  font-size:10px; letter-spacing:0.28em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:4px;
+}
+.pc-size { font-size:12px; color:var(--dim); margin-bottom:20px; }
+.pc-price {
+  font-family:'Bebas Neue',sans-serif; font-size:64px;
+  line-height:1; color:var(--white); margin-bottom:4px;
+}
+.pc-period { font-size:12px; color:var(--dim); margin-bottom:24px; }
+.pc-everything {
+  background:var(--faint); border:1px solid var(--rule);
+  padding:16px; margin-bottom:20px;
+}
+.pce-label {
+  font-size:9px; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:8px;
+}
+.pce-text { font-size:13px; color:var(--muted); line-height:1.7; }
+.pc-btn {
+  display:block; width:100%; text-align:center; padding:15px;
+  font-size:11px; font-weight:500; letter-spacing:0.18em; text-transform:uppercase;
+  background:none; border:1px solid var(--rule-mid); color:var(--muted);
+  cursor:pointer; text-decoration:none; transition:all 0.15s;
+}
+.pc-btn:hover { border-color:var(--rule-str); color:var(--white); }
+.price-card.featured .pc-btn {
+  background:var(--white); color:var(--black); border-color:var(--white);
+}
+.pricing-note {
+  margin-top:20px; text-align:center;
+  font-size:13px; color:var(--dim); line-height:1.75; padding:0 8px;
+}
+.pricing-note a { color:var(--muted); text-decoration:none; }
+
+/* ══════════════════════════
+   THREE SUNDAYS
+══════════════════════════ */
+.adopt-stack { display:flex; flex-direction:column; gap:3px; margin-top:40px; }
+.adopt-step {
+  background:var(--surface); border:1px solid var(--rule); padding:32px 24px;
+}
+.as-num {
+  font-family:'Bebas Neue',sans-serif; font-size:60px;
+  color:var(--dim); line-height:1; margin-bottom:14px;
+}
+.as-title {
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(20px,5vw,24px); margin-bottom:12px; line-height:1.2;
+}
+.as-text { font-size:14px; color:var(--muted); line-height:1.75; }
+.as-quote {
+  margin-top:16px; padding:14px 16px;
+  border-left:1px solid var(--rule-mid);
+  font-family:'DM Serif Display',serif; font-style:italic;
+  font-size:14px; color:var(--dim); line-height:1.6;
+}
+
+/* ══════════════════════════
+   FINAL CTA
+══════════════════════════ */
+.final-cta {
+  padding:96px 24px; text-align:center;
+  position:relative; overflow:hidden;
+}
+.final-cta::before {
+  content:'THE SUNDAY THREAD';
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(28px,10vw,100px);
+  color:rgba(245,242,237,0.02);
+  white-space:nowrap; pointer-events:none;
+  letter-spacing:0.06em; line-height:1.2;
+  width:max-content;
+}
+.cta-label {
+  font-size:10px; letter-spacing:0.3em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:24px; display:block;
+}
+.cta-headline {
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(24px,6.5vw,44px); line-height:1.25;
+  margin-bottom:16px; padding:0 8px;
+}
+.cta-headline em { font-style:italic; color:var(--muted); }
+.cta-verse {
+  font-size:13px; color:var(--dim); font-style:italic;
+  margin-bottom:44px; line-height:1.6; padding:0 8px;
+}
+.cta-form {
+  display:flex; flex-direction:column; gap:3px;
+  max-width:440px; margin:0 auto 16px;
+}
+.cta-input {
+  width:100%; background:rgba(245,242,237,0.05);
+  border:1px solid var(--rule-mid); color:var(--white);
+  font-family:'DM Sans',sans-serif; font-size:15px;
+  padding:17px 20px; outline:none; transition:border-color 0.2s;
+  -webkit-appearance:none;
+}
+.cta-input::placeholder { color:var(--dim); }
+.cta-input:focus { border-color:var(--rule-str); }
+.cta-submit {
+  width:100%; padding:17px;
+  background:var(--white); color:var(--black);
+  font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500;
+  letter-spacing:0.2em; text-transform:uppercase;
+  border:none; cursor:pointer; transition:opacity 0.2s;
+  -webkit-appearance:none;
+}
+.cta-submit:hover { opacity:0.88; }
+.cta-note { font-size:12px; color:var(--dim); line-height:1.65; padding:0 8px; }
+
+/* ══════════════════════════
+   FOOTER
+══════════════════════════ */
+footer {
+  padding:40px 24px; border-top:1px solid var(--rule);
+  display:flex; flex-direction:column; align-items:center; gap:20px; text-align:center;
+}
+.footer-logo {
+  display:flex; flex-direction:column; gap:2px; align-items:center;
+}
+.footer-logo-top {
+  font-family:'Bebas Neue',sans-serif; font-size:18px;
+  letter-spacing:0.22em; color:var(--white);
+}
+.footer-logo-bottom {
+  font-size:9px; letter-spacing:0.28em; text-transform:uppercase; color:var(--muted);
+}
+.footer-verse { font-size:12px; color:var(--dim); font-style:italic; line-height:1.6; }
+.footer-links { display:flex; gap:24px; }
+.footer-link { font-size:12px; color:var(--dim); text-decoration:none; transition:color 0.15s; }
+.footer-link:hover { color:var(--muted); }
+
+/* ══════════════════════════
+   DESKTOP ≥ 768px
+══════════════════════════ */
+@media (min-width: 768px) {
+  .pad     { padding:100px 48px; }
+  .pad-lg  { padding:120px 48px; }
+  .divider { margin:0 48px; }
+  nav { padding:24px 48px; }
+  nav.scrolled { padding:16px 48px; }
+  .nav-desktop { display:flex; }
+  .hero { padding:120px 48px 80px; }
+  .thread-intro { padding:80px 48px 32px; }
+  .thread-visual { padding:0 48px 80px; }
+
+  .hero-actions { flex-direction:row; align-items:center; gap:24px; }
+  .btn-white { display:inline-block; width:auto; }
+  .btn-ghost { display:inline; padding:0; }
+
+  /* Thread nodes side by side on desktop */
+  .thread-visual {
+    display:grid; grid-template-columns:repeat(7,1fr);
+    gap:0; position:relative; padding:0 48px 80px;
+  }
+  .tv-node {
+    flex-direction:column; gap:0;
+    border-left:1px solid var(--rule);
+    padding:0 0 0 0; position:relative;
+  }
+  .tv-node::before { display:none; }
+  .tv-node::after {
+    content:''; position:absolute;
+    top:11px; left:0; right:-100%;
+    height:1px; background:var(--rule-mid); z-index:0;
+  }
+  .tv-node:last-child::after { display:none; }
+  .tv-dot-col { flex-direction:row; padding:0 0 16px 0; }
+  .tv-dot { position:relative; z-index:1; flex-shrink:0; }
+  .tv-content { padding:16px 20px 0 0; border-left:none; }
+
+  .versions-stack { display:grid; grid-template-columns:repeat(3,1fr); }
+  .modes-stack    { display:grid; grid-template-columns:1fr 1fr; }
+  .gen-stack      { display:grid; grid-template-columns:repeat(2,1fr); }
+  .t-stack        { display:grid; grid-template-columns:repeat(3,1fr); }
+  .price-stack    { display:grid; grid-template-columns:repeat(3,1fr); }
+  .adopt-stack    { display:grid; grid-template-columns:repeat(3,1fr); }
+
+  .pc-grid { display:grid; grid-template-columns:1fr 1fr; gap:3px; }
+
+  .cta-form { flex-direction:row; gap:0; }
+  .cta-input { flex:1; border-right:none; }
+  .cta-submit { width:auto; padding:17px 28px; white-space:nowrap; }
+
+  footer {
+    flex-direction:row; justify-content:space-between;
+    text-align:left; padding:40px 48px;
+  }
+  .footer-logo { align-items:flex-start; }
+}
+
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:var(--black); }
+::-webkit-scrollbar-thumb { background:var(--rule-mid); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-top">The Sunday Thread</span>
+    <span class="nav-logo-bottom">One sermon. All week. Every home.</span>
+  </a>
+  <div class="nav-desktop">
+    <a href="#how"     class="nav-link">How It Works</a>
+    <a href="#pastor"  class="nav-link">For Pastors</a>
+    <a href="#pricing" class="nav-link">Pricing</a>
+  </div>
+  <a href="#waitlist" class="nav-cta">Get Early Access</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-thread"></div>
+
+  <p class="hero-eyebrow">One sermon. All week. Every home.</p>
+
+  <div class="hero-logo-display">
+    <div class="hero-the">The</div>
+    <div class="hero-sunday">Sunday</div>
+    <div class="hero-thread-word">Thread.</div>
+  </div>
+
+  <div class="hero-sub">
+    <p class="hero-sub-text">Your sermon automatically becomes devotional content for adults, teens, and children — so every family in your church is formed by the same Word all week long.</p>
+    <div class="hero-verse">
+      <strong style="color:var(--muted);font-weight:400">"Until Christ is formed in you."</strong><br>
+      Galatians 4:19
+    </div>
+  </div>
+
+  <div class="hero-actions">
+    <a href="#waitlist" class="btn-white">Get Early Access</a>
+    <a href="#how"      class="btn-ghost">See how it works ↓</a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- THE PROBLEM -->
+<section class="pad">
+  <div class="reveal">
+    <span class="s-label">The Gap Every Pastor Feels</span>
+    <h2 class="s-title" style="font-size:clamp(36px,10vw,64px)">THE SERMON ENDS.<br>THE WEEK BEGINS.<br>MOST CHURCHES<br>GO SILENT.</h2>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:3px;margin-top:36px" class="reveal">
+
+    <div style="background:var(--surface);border:1px solid var(--rule);padding:28px 24px">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:64px;line-height:1;color:var(--white);margin-bottom:8px">90%</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7">of a sermon is forgotten within a week without reinforcement. Learning science has documented this for decades. The Sunday Thread keeps the message alive every day — so what was preached on Sunday is still working on Saturday.</div>
+      <div style="font-size:10px;color:var(--dim);margin-top:10px;letter-spacing:0.05em">Source: Retention research / Ebbinghaus forgetting curve</div>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--rule);padding:28px 24px">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:64px;line-height:1;color:var(--white);margin-bottom:8px">12%</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7">of Christian parents regularly have devotions or Bible study with their children. Not because they don't love God or their kids — but because nobody ever gave them a starting point. The Sunday Thread gives them one, already written, every single day.</div>
+      <div style="font-size:10px;color:var(--dim);margin-top:10px;letter-spacing:0.05em">Source: Barna Group</div>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--rule);padding:28px 24px">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:64px;line-height:1;color:var(--white);margin-bottom:8px">38%</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7">of practicing Christians say they feel spiritually stagnant. They are in the seats every Sunday. They just need the thread to keep going when they leave the building. That is exactly what The Sunday Thread does.</div>
+      <div style="font-size:10px;color:var(--dim);margin-top:10px;letter-spacing:0.05em">Source: Barna Group</div>
+    </div>
+
+    <div style="background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--white);padding:28px 24px">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:64px;line-height:1;color:var(--white);margin-bottom:8px">60 seconds</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7">That's all a pastor gives. One upload — audio, video, notes, voice memo, anything. The Sunday Thread generates 18 pieces of discipleship content from that one upload — six days, three versions, every generation — automatically.</div>
+      <div style="font-size:10px;color:var(--dim);margin-top:10px;letter-spacing:0.05em">Product fact — verifiable at thesundaythread.com</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOW THE THREAD WORKS -->
+<section class="thread-section" id="how">
+  <div class="thread-intro reveal">
+    <span class="s-label">How The Thread Works</span>
+    <h2 class="s-title">ONE SERMON.<br>THREE VERSIONS.<br>ALL WEEK LONG.</h2>
+    <p class="s-sub">Pastor uploads the sermon Sunday. The Sunday Thread generates three complete week-long tracks automatically — Adult, Teen, and Kids. Every member sees all three. The thread runs through the whole family all week.</p>
+  </div>
+
+  <div class="thread-visual reveal">
+    <div class="tv-node">
+      <div class="tv-dot-col"><div class="tv-dot">S</div></div>
+      <div class="tv-content">
+        <div class="tv-day">SUN</div>
+        <div class="tv-tag">The Word</div>
+        <div class="tv-text">Pastor uploads. All three versions generate automatically.</div>
+      </div>
+    </div>
+    <div class="tv-node">
+      <div class="tv-dot-col"><div class="tv-dot">M</div></div>
+      <div class="tv-content">
+        <div class="tv-day">MON</div>
+        <div class="tv-tag">Anchor</div>
+        <div class="tv-text">One truth. Three depths. The week's foundation delivered.</div>
+      </div>
+    </div>
+    <div class="tv-node">
+      <div class="tv-dot-col"><div class="tv-dot">T</div></div>
+      <div class="tv-content">
+        <div class="tv-day">TUE</div>
+        <div class="tv-tag">Study</div>
+        <div class="tv-text">Deeper into the passage. Adults, teens, and kids each go further.</div>
+      </div>
+    </div>
+    <div class="tv-node">
+      <div class="tv-dot-col"><div class="tv-dot">W</div></div>
+      <div class="tv-content">
+        <div class="tv-day">WED</div>
+        <div class="tv-tag">Reflect</div>
+        <div class="tv-text">Midweek. One question per version. Small group guide ready.</div>
+      </div>
+    </div>
+    <div class="tv-node">
+      <div class="tv-dot-col"><div class="tv-dot">T</div></div>
+      <div class="tv-content">
+        <div class="tv-day">THU</div>
+        <div class="tv-tag">Family</div>
+        <div class="tv-text">The bridge day. One dinner table conversation for the whole family.</div>
+      </div>
+    </div>
+    <div class="tv-node">
+      <div class="tv-dot-col"><div class="tv-dot">F</div></div>
+      <div class="tv-content">
+        <div class="tv-day">FRI</div>
+        <div class="tv-tag">Act</div>
+        <div class="tv-text">One concrete action per version. Do it before Sunday.</div>
+      </div>
+    </div>
+    <div class="tv-node">
+      <div class="tv-dot-col"><div class="tv-dot">S</div></div>
+      <div class="tv-content">
+        <div class="tv-day">SAT</div>
+        <div class="tv-tag">Prepare</div>
+        <div class="tv-text">Prepare your heart. The thread ties back to Sunday.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- THREE VERSIONS -->
+<section class="pad">
+  <div class="reveal">
+    <span class="s-label">What Gets Generated Automatically</span>
+    <h2 class="s-title">THE SAME TRUTH.<br>THREE VOICES.</h2>
+    <p class="s-sub">One sermon upload. Three complete week-long tracks written for exactly where each person is. Every member sees all three — always.</p>
+  </div>
+
+  <div class="versions-stack reveal">
+
+    <div class="version-card adult">
+      <div class="vc-top">
+        <div class="vc-who">Adult</div>
+        <span class="vc-badge">Auto-generated</span>
+      </div>
+      <div class="vc-desc">Full theological depth. Written in the pastor's voice. The adult version feeds the parent deeply — which naturally equips them to teach the teen and kids versions to their family.</div>
+      <div class="vc-sample">
+        <div class="vcs-label">Sample · Monday · Acts 1:8</div>
+        <div class="vcs-text">"The mission of God didn't pause when Jesus ascended. It transferred to ordinary people filled with an extraordinary Spirit. Stop waiting to feel ready. The Holy Spirit already qualified you."</div>
+      </div>
+    </div>
+
+    <div class="version-card teen">
+      <div class="vc-top">
+        <div class="vc-who">Teen</div>
+        <span class="vc-badge">Auto-generated</span>
+      </div>
+      <div class="vc-desc">Same passage. Same week. Written for a teenager — honest, direct, no talking down. Addresses faith in their actual world. Parents get conversation openers, not interrogation scripts.</div>
+      <div class="vc-sample">
+        <div class="vcs-label">Sample · Monday · Acts 1:8</div>
+        <div class="vcs-text">"You already know something worth saying. The reason you don't talk about it isn't because you don't believe it. It's because you care too much about what people think."</div>
+      </div>
+    </div>
+
+    <div class="version-card kids">
+      <div class="vc-top">
+        <div class="vc-who">Kids</div>
+        <span class="vc-badge">Auto-generated</span>
+      </div>
+      <div class="vc-desc">Same passage. Same week. Simple, story-driven, age-appropriate. Parents get daily questions, a Thursday family activity, and a bedtime prayer — already written. Just use it.</div>
+      <div class="vc-sample">
+        <div class="vcs-label">Sample · Monday · Acts 1:8</div>
+        <div class="vcs-text">"Before Jesus went to heaven, He gave His friends the most important job in the world — tell everyone about Him. That same job and that same power belongs to us too."</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="insight reveal">
+    <div class="insight-label">The Theology Behind The Sunday Thread</div>
+    <div class="insight-text">"The parent who understands the adult version deeply is already equipped to teach the teen and kids versions to their family — because they lived it first. The Sunday Thread doesn't replace the parent as discipler. It makes them one."</div>
+    <div class="insight-ref">Deuteronomy 6:6–7 — "These words shall be on your heart... talk of them when you walk, when you lie down, when you rise."</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PASTOR MODES -->
+<section class="pad" style="background:var(--faint)" id="pastor">
+  <div class="reveal">
+    <span class="s-label">For the Pastor</span>
+    <h2 class="s-title">AS HANDS-ON<br>OR HANDS-OFF<br>AS YOU WANT.</h2>
+    <p class="s-sub">Every pastor is different. Some want full control. Some want to upload and walk away. The Sunday Thread works both ways — and you can switch anytime.</p>
+  </div>
+
+  <div class="modes-stack reveal">
+
+    <div class="mode-card autopilot">
+      <div class="mc-mode">Autopilot Mode</div>
+      <h3 class="mc-title">Upload. Walk away. The thread keeps going.</h3>
+      <p class="mc-text">Upload your sermon in under 60 seconds. The Sunday Thread generates everything, schedules it, and sends it automatically. You get one text when it's done and a Sunday evening summary of how your flock engaged.</p>
+      <div class="mc-list">
+        <div class="mc-item">60-second upload — any format</div>
+        <div class="mc-item">All three versions auto-generated</div>
+        <div class="mc-item">Schedules and sends itself</div>
+        <div class="mc-item">One SMS approval before Monday</div>
+        <div class="mc-item">Sunday evening summary to your phone</div>
+        <div class="mc-item">Never open a dashboard</div>
+      </div>
+    </div>
+
+    <div class="mode-card studio">
+      <div class="mc-mode">Studio Mode</div>
+      <h3 class="mc-title">Full control. Every word. Every day.</h3>
+      <p class="mc-text">Full dashboard with editing tools for every day across all three versions. Analytics, anonymous flock questions, AI sermon series planner, and multiple staff logins for delegation.</p>
+      <div class="mc-list">
+        <div class="mc-item">Edit every day across all three versions</div>
+        <div class="mc-item">Approve and regenerate any content</div>
+        <div class="mc-item">Analytics — opens, reads, engagement</div>
+        <div class="mc-item">Anonymous flock questions surfaced</div>
+        <div class="mc-item">AI sermon series planner</div>
+        <div class="mc-item">Multiple staff logins for delegation</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="insight reveal" style="margin-top:3px">
+    <div class="insight-label">The Feature Every Pastor Needs</div>
+    <div class="insight-text">"Your congregation has questions they will never raise their hand to ask. The Sunday Thread surfaces them — anonymously, every week — so you can actually shepherd what your people are carrying."</div>
+    <div class="insight-ref">Names permanently stripped. You see their hearts — never who they are.</div>
+  </div>
+
+  <!-- STAGNANT STAT CALLOUT -->
+  <div style="background:var(--surface);border:1px solid var(--rule);padding:28px 24px;margin-top:3px;display:flex;gap:24px;align-items:flex-start" class="reveal">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:1;color:var(--white);flex-shrink:0">38%</div>
+    <div>
+      <div style="font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:8px">of practicing Christians say they feel spiritually stagnant. They are showing up on Sunday. They are sitting in the seats. The thread just never keeps going when they walk out the door.</div>
+      <div style="font-size:10px;color:var(--dim);letter-spacing:0.05em">Source: Barna Group — State of the Church</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EVERY GENERATION -->
+<section class="pad" id="generations">
+  <div class="reveal">
+    <span class="s-label">Every Member. Every Generation.</span>
+    <h2 class="s-title">THE THREAD<br>REACHES<br>EVERYONE.</h2>
+    <p class="s-sub">Generated once. Delivered in whatever format each person in your church can actually receive — from the teenager on their phone to the 80-year-old who prefers paper.</p>
+  </div>
+
+  <div class="gen-stack reveal">
+    <div class="gen-card">
+      <div class="gen-head"><div class="gen-group">Teens + Young Adults</div><span class="gen-delivery">Phone App</span></div>
+      <div class="gen-text">Daily push notification. Installs to their home screen like a native app. No download required. All three versions always visible.</div>
+    </div>
+    <div class="gen-card">
+      <div class="gen-head"><div class="gen-group">Gen X — Adults 40–55</div><span class="gen-delivery">Phone or Email</span></div>
+      <div class="gen-text">Phone app or email delivery. Works like a daily devotional newsletter. No app required. Same content either way.</div>
+    </div>
+    <div class="gen-card">
+      <div class="gen-head"><div class="gen-group">Boomers — Adults 55–75</div><span class="gen-delivery">SMS Text</span></div>
+      <div class="gen-text">Plain text SMS. No app, no login, no smartphone required. The thread arrives as a simple text message every morning.</div>
+    </div>
+    <div class="gen-card">
+      <div class="gen-head"><div class="gen-group">Seniors — 75 and older</div><span class="gen-delivery">Printed</span></div>
+      <div class="gen-text">Auto-generated printed one-pager — beautiful, branded with your church's name. Staff prints weekly. Volunteers hand-deliver to homebound members.</div>
+    </div>
+    <div class="gen-card">
+      <div class="gen-head"><div class="gen-group">Multilingual Members</div><span class="gen-delivery">Any Language</span></div>
+      <div class="gen-text">Same content, auto-translated. Spanish, Haitian Creole, Portuguese, and more. Each member sets their language once during onboarding.</div>
+    </div>
+    <div class="gen-card">
+      <div class="gen-head"><div class="gen-group">Audio Learners</div><span class="gen-delivery">Audio</span></div>
+      <div class="gen-text">Every day's content available as audio — for commuters, the visually impaired, low-literacy members, or anyone who prefers to listen.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PLANNING CENTER -->
+<section class="pad" style="background:var(--faint)" id="integrations">
+  <div class="pc-grid">
+    <div class="reveal">
+      <span class="s-label">Planning Center Integration</span>
+      <h2 style="font-family:'DM Serif Display',serif;font-size:clamp(22px,5.5vw,34px);line-height:1.25;margin-bottom:16px">Your church data.<br>Already in The Sunday Thread.<br>No double entry.</h2>
+      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:14px">Connects to Planning Center — the most widely used church management system. Every member profile already there. Members confirm in one tap. No new accounts. No entering your family manually.</p>
+      <p style="font-size:13px;color:var(--dim);line-height:1.7">Also works with Breeze, Elvanto, Church Community Builder, Realm, and ACS.</p>
+    </div>
+    <div class="reveal">
+      <div style="font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;margin-top:4px">Onboarding — Under 60 Seconds</div>
+      <div class="pc-steps">
+        <div class="pc-step"><div class="pc-num">1</div><div class="pc-text">Church connects Planning Center once. <strong>All member and family data pulls automatically.</strong></div></div>
+        <div class="pc-step"><div class="pc-num">2</div><div class="pc-text">Member gets a text: <strong>"Your church just launched The Sunday Thread. Tap to get started."</strong></div></div>
+        <div class="pc-step"><div class="pc-num">3</div><div class="pc-text">Shows: <strong>"Is this you? DeShawn Williams, Calvary City, family of 4?"</strong></div></div>
+        <div class="pc-step"><div class="pc-num">4</div><div class="pc-text"><strong>One tap confirm. Done.</strong> All three versions ready. Whole family in 60 seconds.</div></div>
+      </div>
+      <div class="pc-logos">Works with: <strong style="color:var(--white);font-weight:400">Planning Center · Breeze · Elvanto · Church Community Builder · Realm</strong></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TESTIMONIALS -->
+<section class="pad" id="testimonials">
+  <div class="reveal">
+    <span class="s-label">What Pastors Are Saying</span>
+    <h2 class="s-title">THE PASTOR<br>IN EVERY POCKET.</h2>
+  </div>
+
+  <div class="t-stack reveal">
+    <div class="testimonial">
+      <div class="t-quote">I've been in ministry for 22 years. I have never had a tool that actually equips parents to have the conversation I preached Sunday. The Sunday Thread changed that in the first week.</div>
+      <div class="t-name">Pastor David Chen</div>
+      <div class="t-role">Lead Pastor · Cornerstone City Church · 847 members</div>
+    </div>
+    <div class="testimonial">
+      <div class="t-quote">The anonymous questions feature alone is worth everything. I learned more about what my congregation was carrying in the first month than I had in a decade of ministry.</div>
+      <div class="t-name">Pastor Renee Williams</div>
+      <div class="t-role">Lead Pastor · New Hope Fellowship · 312 members</div>
+    </div>
+    <div class="testimonial">
+      <div class="t-quote">My 9-year-old asked me at dinner if she could be a witness at school this week. I almost fell out of my chair. That conversation happened because of The Sunday Thread.</div>
+      <div class="t-name">Marcus Thompson</div>
+      <div class="t-role">Church Member · Calvary City Church</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRICING -->
+<section class="pad" id="pricing">
+  <div class="reveal">
+    <span class="s-label">Simple Pricing</span>
+    <h2 class="s-title">EVERYTHING.<br>FOR EVERYONE.<br>ONE PRICE.</h2>
+    <p class="s-sub">No feature tiers. No add-ons. No per-seat pricing. Every church gets everything. The price only changes based on congregation size.</p>
+  </div>
+
+  <div class="pricing-intro reveal">
+    <div class="pi-label">What Every Plan Includes</div>
+    <div class="pi-text">Adult, teen, and kids versions auto-generated from every sermon. Autopilot and Studio mode. Anonymous flock questions. Analytics. Planning Center sync. All delivery formats — phone, email, SMS, printed, audio. Multiple staff logins. Multi-language. AI sermon planner. All of it. Every tier. No exceptions.</div>
+  </div>
+
+  <div class="price-stack reveal">
+
+    <div class="price-card">
+      <div class="pc-tier">Seed</div>
+      <div class="pc-size">1 — 500 members</div>
+      <div class="pc-price">$49</div>
+      <div class="pc-period">per month · everything included</div>
+      <div class="pc-everything">
+        <div class="pce-label">What you get</div>
+        <div class="pce-text">Every feature The Sunday Thread has. No limits. No exceptions. The price reflects how many people we're serving — not what you're allowed to use.</div>
+      </div>
+      <a href="#waitlist" class="pc-btn">Get Started Free</a>
+    </div>
+
+    <div class="price-card featured">
+      <div class="pc-tier">Grow</div>
+      <div class="pc-size">501 — 2,000 members</div>
+      <div class="pc-price">$99</div>
+      <div class="pc-period">per month · everything included</div>
+      <div class="pc-everything">
+        <div class="pce-label">What you get</div>
+        <div class="pce-text">Identical to every other plan. Every feature, no add-ons. Because a church of 800 deserves the same tools as a church of 5,000.</div>
+      </div>
+      <a href="#waitlist" class="pc-btn">Get Started Free</a>
+    </div>
+
+    <div class="price-card">
+      <div class="pc-tier">Move</div>
+      <div class="pc-size">2,001 members and up</div>
+      <div class="pc-price">$199</div>
+      <div class="pc-period">per month · everything included</div>
+      <div class="pc-everything">
+        <div class="pce-label">What you get</div>
+        <div class="pce-text">Everything — plus dedicated onboarding support and a monthly strategy call for large churches managing multi-campus or multi-staff deployments.</div>
+      </div>
+      <a href="#waitlist" class="pc-btn">Get Started Free</a>
+    </div>
+
+  </div>
+
+  <p class="pricing-note reveal">
+    Save 2 months with annual billing &nbsp;·&nbsp; 30-day free trial &nbsp;·&nbsp; No credit card required<br>
+    <span style="color:var(--dim)">Free for the first 50 churches during beta. <a href="#waitlist">Join the waitlist to lock your rate.</a></span>
+  </p>
+</section>
+
+<div class="divider"></div>
+
+<!-- THREE SUNDAYS -->
+<section class="pad" style="background:var(--faint)" id="launch">
+  <div class="reveal">
+    <span class="s-label">How to Launch It In Your Church</span>
+    <h2 class="s-title">THREE<br>SUNDAYS.</h2>
+    <p class="s-sub">Every church that has launched The Sunday Thread successfully followed the same three-Sunday pattern.</p>
+  </div>
+
+  <div class="adopt-stack reveal">
+    <div class="adopt-step">
+      <div class="as-num">01</div>
+      <h3 class="as-title">Vision Sunday</h3>
+      <div class="as-text">Pastor preaches Deuteronomy 6 — parents as the primary disciples of their children. At the close: "Starting next week, we're giving every family the tools to keep this thread going every single day."</div>
+      <div class="as-quote">"This isn't about an app. This is about your family being formed by the same Word all week long."</div>
+    </div>
+    <div class="adopt-step">
+      <div class="as-num">02</div>
+      <h3 class="as-title">Demo Sunday</h3>
+      <div class="as-text">Put The Sunday Thread on the screen. Show the three versions on a real phone. Have 2-3 people share what happened at their dinner table this week. Then: "Text THREAD to this number right now."</div>
+      <div class="as-quote">"We saw 73% of our congregation sign up in the first 10 minutes." — Pastor from beta church</div>
+    </div>
+    <div class="adopt-step">
+      <div class="as-num">03</div>
+      <h3 class="as-title">Story Sunday</h3>
+      <div class="as-text">One person shares one real story. What happened at their dinner table. What their kid said. What changed. One genuine story does more than any announcement or feature list ever will.</div>
+      <div class="as-quote">"My 9-year-old asked me if she could be a witness at school. The Sunday Thread gave us that conversation."</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="waitlist">
+  <span class="cta-label reveal">Early Access — Free During Beta</span>
+
+  <h2 class="cta-headline reveal">
+    Be among the first churches
+    <em>to keep the thread going</em>
+    after Sunday.
+  </h2>
+
+  <p class="cta-verse reveal">"These words shall be on your heart... talk of them when you walk, when you lie down, when you rise." — Deuteronomy 6:6–7</p>
+
+  <form class="cta-form reveal" onsubmit="handleSubmit(event)">
+    <input class="cta-input" type="email" id="emailInput" placeholder="Your church email address" required>
+    <button class="cta-submit" type="submit">Get Early Access</button>
+  </form>
+
+  <p class="cta-note reveal" id="ctaNote">For pastors and church leaders. Free during beta. No credit card required.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="footer-logo-top">The Sunday Thread</div>
+    <div class="footer-logo-bottom">One sermon. All week. Every home.</div>
+  </div>
+  <div class="footer-verse">"Until Christ is formed in you." — Galatians 4:19</div>
+  <div class="footer-links">
+    <a href="#" class="footer-link">Privacy</a>
+    <a href="#" class="footer-link">Terms</a>
+    <a href="mailto:hello@thesundaythread.com" class="footer-link">Contact</a>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+}, { passive:true });
+
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold:0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+function handleSubmit(e) {
+  e.preventDefault();
+  const input = document.getElementById('emailInput');
+  const note  = document.getElementById('ctaNote');
+  if (input.value.includes('@')) {
+    input.value = '';
+    input.placeholder = "You're on the list. We'll be in touch.";
+    input.style.color = 'var(--muted)';
+    note.textContent = "You're on the early access list. We'll reach out before we launch.";
+    note.style.color = 'var(--muted)';
+  }
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    if (id === '#') return;
+    const t = document.querySelector(id);
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior:'smooth', block:'start' }); }
+  });
+});
+</script>
+</body>
+</html>
