@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>The Sunday Thread — One sermon. All week. Every home.</title>
-<meta name="description" content="The Sunday Thread takes your Sunday sermon and automatically generates a full week of devotional content — for adults, teens, and children — so every family is formed by the same Word all week long.">
+<title>The Sunday Thread — Your sermon, taught daily. Because Sunday doesn't end at the door.</title>
+<meta name="description" content="The Sunday Thread takes your Sunday sermon and automatically generates a full week of devotional content — for adults, teens, and children — so every person in your church is formed by the same Word all week long.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital,wght@0,400;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <style>
@@ -20,10 +20,14 @@
   --rule:    rgba(245,242,237,0.08);
   --rule-mid:rgba(245,242,237,0.14);
   --rule-str:rgba(245,242,237,0.22);
-  --muted:   #7a7268;
-  --dim:     #3d3a35;
+  --muted:   #a89f93;
+  --dim:     #8a847a;
   --faint:   #111110;
   --surface: #131210;
+  --gold:    #c9a84c;
+  --gold-bg: rgba(201,168,76,0.07);
+  --green:   #5aad7e;
+  --green-bg:rgba(90,173,126,0.07);
 }
 
 html {
@@ -99,12 +103,12 @@ nav.scrolled {
 }
 .nav-desktop { display:none; align-items:center; gap:32px; }
 .nav-link {
-  font-size:11px; letter-spacing:0.15em; text-transform:uppercase;
+  font-size:13px; letter-spacing:0.15em; text-transform:uppercase;
   color:var(--muted); text-decoration:none; transition:color 0.2s;
 }
 .nav-link:hover { color:var(--white); }
 .nav-cta {
-  font-size:11px; font-weight:500; letter-spacing:0.18em; text-transform:uppercase;
+  font-size:13px; font-weight:500; letter-spacing:0.18em; text-transform:uppercase;
   color:var(--black); background:var(--white); padding:10px 20px;
   text-decoration:none; transition:opacity 0.2s; white-space:nowrap;
 }
@@ -116,7 +120,7 @@ nav.scrolled {
 .divider { height:1px; background:var(--rule); margin:0 24px; }
 
 .s-label {
-  font-size:10px; letter-spacing:0.3em; text-transform:uppercase;
+  font-size:13px; letter-spacing:0.3em; text-transform:uppercase;
   color:var(--muted); margin-bottom:14px; display:block;
 }
 .s-title {
@@ -125,19 +129,20 @@ nav.scrolled {
   line-height:0.9; letter-spacing:0.02em; margin-bottom:16px;
 }
 .s-sub {
-  font-size:15px; color:var(--muted); line-height:1.75; max-width:520px;
+  font-size:16px; color:var(--muted); line-height:1.75; max-width:560px;
 }
+.stat-desc { font-size:16px; }
 
 .btn-white {
   display:block; text-align:center;
-  font-size:12px; font-weight:500; letter-spacing:0.2em; text-transform:uppercase;
+  font-size:13px; font-weight:500; letter-spacing:0.2em; text-transform:uppercase;
   padding:18px 32px; background:var(--white); color:var(--black);
   text-decoration:none; transition:opacity 0.2s;
 }
 .btn-white:hover { opacity:0.88; }
 .btn-ghost {
   display:block; text-align:center;
-  font-size:12px; letter-spacing:0.15em; text-transform:uppercase;
+  font-size:13px; letter-spacing:0.15em; text-transform:uppercase;
   color:var(--muted); text-decoration:none; padding:14px 0;
 }
 
@@ -165,7 +170,7 @@ nav.scrolled {
 }
 
 .hero-eyebrow {
-  font-size:10px; letter-spacing:0.3em; text-transform:uppercase;
+  font-size:13px; letter-spacing:0.3em; text-transform:uppercase;
   color:var(--muted); margin-bottom:24px; padding-left:18px;
   position:relative; opacity:0; animation:fadeUp 0.8s ease forwards 0.4s;
 }
@@ -176,6 +181,18 @@ nav.scrolled {
 
 .hero-logo-display {
   opacity:0; animation:slideUp 0.9s cubic-bezier(0.16,1,0.3,1) forwards 0.5s;
+}
+.hero-sunday-row {
+  display:block;
+  line-height:0.88;
+}
+@media (min-width:768px) {
+  .hero-sunday-row {
+    display:flex; align-items:baseline; gap:0.04em;
+  }
+  .hero-sunday, .hero-thread-word {
+    font-size:clamp(60px,10vw,130px);
+  }
 }
 .hero-the {
   font-family:'Bebas Neue',sans-serif;
@@ -203,7 +220,7 @@ nav.scrolled {
   line-height:1.4; margin-bottom:16px;
 }
 .hero-verse {
-  font-size:12px; color:var(--dim);
+  font-size:13px; color:var(--dim);
   border-left:1px solid var(--rule-mid); padding-left:14px; line-height:1.65;
 }
 
@@ -245,7 +262,7 @@ nav.scrolled {
   width:24px; height:24px;
   border:1px solid var(--rule-mid);
   display:flex; align-items:center; justify-content:center;
-  font-family:'Bebas Neue',sans-serif; font-size:10px;
+  font-family:'Bebas Neue',sans-serif; font-size:12px;
   letter-spacing:0.1em; color:var(--muted);
   background:var(--surface); flex-shrink:0;
   transition:all 0.2s;
@@ -263,11 +280,11 @@ nav.scrolled {
 }
 .tv-node:first-child .tv-day { color:var(--white); }
 .tv-tag {
-  font-size:9px; letter-spacing:0.2em; text-transform:uppercase;
+  font-size:11px; letter-spacing:0.2em; text-transform:uppercase;
   color:var(--dim); margin-bottom:8px;
 }
 .tv-node:first-child .tv-tag { color:var(--muted); }
-.tv-text { font-size:13px; color:var(--dim); line-height:1.65; }
+.tv-text { font-size:14px; color:var(--dim); line-height:1.65; }
 
 /* ══════════════════════════
    THREE VERSIONS
@@ -292,15 +309,15 @@ nav.scrolled {
 .version-card.teen  .vc-who { color:var(--muted); }
 .version-card.kids  .vc-who { color:var(--dim); }
 .vc-badge {
-  font-size:9px; letter-spacing:0.18em; text-transform:uppercase;
+  font-size:11px; letter-spacing:0.18em; text-transform:uppercase;
   color:var(--dim); border:1px solid var(--rule); padding:3px 8px; flex-shrink:0;
 }
-.vc-desc { font-size:13px; color:var(--muted); line-height:1.7; margin-bottom:16px; }
+.vc-desc { font-size:14px; color:var(--muted); line-height:1.7; margin-bottom:16px; }
 .vc-sample {
   background:var(--faint); border:1px solid var(--rule); padding:16px;
 }
 .vcs-label {
-  font-size:9px; letter-spacing:0.2em; text-transform:uppercase;
+  font-size:11px; letter-spacing:0.2em; text-transform:uppercase;
   color:var(--dim); margin-bottom:8px;
 }
 .vcs-text {
@@ -314,14 +331,14 @@ nav.scrolled {
   border-top:3px solid var(--white); padding:32px 24px; margin-top:3px;
 }
 .insight-label {
-  font-size:10px; letter-spacing:0.28em; text-transform:uppercase;
+  font-size:13px; letter-spacing:0.28em; text-transform:uppercase;
   color:var(--muted); margin-bottom:12px;
 }
 .insight-text {
   font-family:'DM Serif Display',serif; font-style:italic;
   font-size:clamp(17px,4.5vw,22px); color:var(--white); line-height:1.6; margin-bottom:14px;
 }
-.insight-ref { font-size:12px; color:var(--dim); letter-spacing:0.05em; }
+.insight-ref { font-size:13px; color:var(--dim); letter-spacing:0.05em; }
 
 /* ══════════════════════════
    PASTOR MODES
@@ -336,7 +353,7 @@ nav.scrolled {
 .mode-card.studio    { border-top-color:var(--muted); }
 
 .mc-mode {
-  font-size:10px; letter-spacing:0.25em; text-transform:uppercase;
+  font-size:13px; letter-spacing:0.25em; text-transform:uppercase;
   color:var(--muted); margin-bottom:10px;
 }
 .mc-title {
@@ -346,7 +363,7 @@ nav.scrolled {
 .mc-text { font-size:14px; color:var(--muted); line-height:1.8; margin-bottom:20px; }
 .mc-list { display:flex; flex-direction:column; gap:8px; }
 .mc-item {
-  font-size:13px; color:var(--dim); padding-left:16px;
+  font-size:14px; color:var(--dim); padding-left:16px;
   position:relative; line-height:1.5;
 }
 .mc-item::before { content:'—'; position:absolute; left:0; color:var(--dim); }
@@ -365,10 +382,10 @@ nav.scrolled {
   font-family:'Bebas Neue',sans-serif; font-size:18px; letter-spacing:0.08em;
 }
 .gen-delivery {
-  font-size:9px; letter-spacing:0.15em; text-transform:uppercase;
+  font-size:11px; letter-spacing:0.15em; text-transform:uppercase;
   color:var(--dim); border:1px solid var(--rule); padding:3px 8px; flex-shrink:0;
 }
-.gen-text { font-size:13px; color:var(--muted); line-height:1.65; }
+.gen-text { font-size:14px; color:var(--muted); line-height:1.65; }
 
 /* ══════════════════════════
    PLANNING CENTER
@@ -382,12 +399,12 @@ nav.scrolled {
   font-family:'Bebas Neue',sans-serif; font-size:24px;
   color:var(--muted); line-height:1; flex-shrink:0; width:24px;
 }
-.pc-text { font-size:13px; color:var(--muted); line-height:1.65; }
+.pc-text { font-size:14px; color:var(--muted); line-height:1.65; }
 .pc-text strong { color:var(--white); font-weight:400; }
 .pc-logos {
   background:var(--surface); border:1px solid var(--rule);
   padding:16px 20px; margin-top:3px;
-  font-size:12px; color:var(--muted); line-height:1.7;
+  font-size:13px; color:var(--muted); line-height:1.7;
 }
 
 /* ══════════════════════════
@@ -407,8 +424,8 @@ nav.scrolled {
   content:'"'; position:absolute; top:-10px; left:-2px;
   font-size:52px; color:var(--dim); font-family:'DM Serif Display',serif; line-height:1;
 }
-.t-name { font-size:13px; color:var(--white); font-weight:400; margin-bottom:3px; }
-.t-role { font-size:11px; color:var(--dim); letter-spacing:0.05em; }
+.t-name { font-size:14px; color:var(--white); font-weight:400; margin-bottom:3px; }
+.t-role { font-size:14px; color:var(--dim); letter-spacing:0.05em; }
 
 /* ══════════════════════════
    PRICING
@@ -418,10 +435,10 @@ nav.scrolled {
   border-top:3px solid var(--white); padding:28px 24px; margin-bottom:3px;
 }
 .pi-label {
-  font-size:10px; letter-spacing:0.25em; text-transform:uppercase;
+  font-size:13px; letter-spacing:0.25em; text-transform:uppercase;
   color:var(--muted); margin-bottom:8px;
 }
-.pi-text { font-size:14px; color:var(--muted); line-height:1.75; }
+.pi-text { font-size:16px; color:var(--muted); line-height:1.75; }
 
 .price-stack { display:flex; flex-direction:column; gap:3px; }
 
@@ -433,32 +450,32 @@ nav.scrolled {
 .price-card.featured::before {
   content:'MOST CHURCHES';
   position:absolute; top:14px; right:14px;
-  font-size:8px; letter-spacing:0.2em; color:var(--white);
+  font-size:11px; letter-spacing:0.2em; color:var(--white);
   border:1px solid var(--rule-str); padding:3px 8px;
 }
 
 .pc-tier {
-  font-size:10px; letter-spacing:0.28em; text-transform:uppercase;
+  font-size:13px; letter-spacing:0.28em; text-transform:uppercase;
   color:var(--muted); margin-bottom:4px;
 }
-.pc-size { font-size:12px; color:var(--dim); margin-bottom:20px; }
+.pc-size { font-size:13px; color:var(--dim); margin-bottom:20px; }
 .pc-price {
   font-family:'Bebas Neue',sans-serif; font-size:64px;
   line-height:1; color:var(--white); margin-bottom:4px;
 }
-.pc-period { font-size:12px; color:var(--dim); margin-bottom:24px; }
+.pc-period { font-size:13px; color:var(--dim); margin-bottom:24px; }
 .pc-everything {
   background:var(--faint); border:1px solid var(--rule);
   padding:16px; margin-bottom:20px;
 }
 .pce-label {
-  font-size:9px; letter-spacing:0.2em; text-transform:uppercase;
+  font-size:11px; letter-spacing:0.2em; text-transform:uppercase;
   color:var(--muted); margin-bottom:8px;
 }
-.pce-text { font-size:13px; color:var(--muted); line-height:1.7; }
+.pce-text { font-size:14px; color:var(--muted); line-height:1.7; }
 .pc-btn {
   display:block; width:100%; text-align:center; padding:15px;
-  font-size:11px; font-weight:500; letter-spacing:0.18em; text-transform:uppercase;
+  font-size:13px; font-weight:500; letter-spacing:0.18em; text-transform:uppercase;
   background:none; border:1px solid var(--rule-mid); color:var(--muted);
   cursor:pointer; text-decoration:none; transition:all 0.15s;
 }
@@ -468,7 +485,7 @@ nav.scrolled {
 }
 .pricing-note {
   margin-top:20px; text-align:center;
-  font-size:13px; color:var(--dim); line-height:1.75; padding:0 8px;
+  font-size:14px; color:var(--dim); line-height:1.75; padding:0 8px;
 }
 .pricing-note a { color:var(--muted); text-decoration:none; }
 
@@ -514,7 +531,7 @@ nav.scrolled {
   width:max-content;
 }
 .cta-label {
-  font-size:10px; letter-spacing:0.3em; text-transform:uppercase;
+  font-size:13px; letter-spacing:0.3em; text-transform:uppercase;
   color:var(--muted); margin-bottom:24px; display:block;
 }
 .cta-headline {
@@ -524,7 +541,7 @@ nav.scrolled {
 }
 .cta-headline em { font-style:italic; color:var(--muted); }
 .cta-verse {
-  font-size:13px; color:var(--dim); font-style:italic;
+  font-size:14px; color:var(--dim); font-style:italic;
   margin-bottom:44px; line-height:1.6; padding:0 8px;
 }
 .cta-form {
@@ -543,13 +560,13 @@ nav.scrolled {
 .cta-submit {
   width:100%; padding:17px;
   background:var(--white); color:var(--black);
-  font-family:'DM Sans',sans-serif; font-size:12px; font-weight:500;
+  font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500;
   letter-spacing:0.2em; text-transform:uppercase;
   border:none; cursor:pointer; transition:opacity 0.2s;
   -webkit-appearance:none;
 }
 .cta-submit:hover { opacity:0.88; }
-.cta-note { font-size:12px; color:var(--dim); line-height:1.65; padding:0 8px; }
+.cta-note { font-size:13px; color:var(--dim); line-height:1.65; padding:0 8px; }
 
 /* ══════════════════════════
    FOOTER
@@ -566,11 +583,11 @@ footer {
   letter-spacing:0.22em; color:var(--white);
 }
 .footer-logo-bottom {
-  font-size:9px; letter-spacing:0.28em; text-transform:uppercase; color:var(--muted);
+  font-size:11px; letter-spacing:0.28em; text-transform:uppercase; color:var(--muted);
 }
-.footer-verse { font-size:12px; color:var(--dim); font-style:italic; line-height:1.6; }
+.footer-verse { font-size:13px; color:var(--dim); font-style:italic; line-height:1.6; }
 .footer-links { display:flex; gap:24px; }
-.footer-link { font-size:12px; color:var(--dim); text-decoration:none; transition:color 0.15s; }
+.footer-link { font-size:13px; color:var(--dim); text-decoration:none; transition:color 0.15s; }
 .footer-link:hover { color:var(--muted); }
 
 /* ══════════════════════════
@@ -630,11 +647,276 @@ footer {
     text-align:left; padding:40px 48px;
   }
   .footer-logo { align-items:flex-start; }
+
+  /* DESKTOP DEMO — fills the screen, larger type, no squinting */
+  .mockup-section { padding:88px 48px; gap:40px; }
+  .mockup-label { font-size:14px; }
+  .mockup-sub { font-size:18px; }
+  .mockup-phone { max-width:680px; }
+  .mp-bar { padding:18px 24px; }
+  .mp-brand { font-size:17px; }
+  .mp-day { font-size:14px; }
+  .mp-tab { font-size:14px; padding:14px 8px; }
+  .mp-ds-day { padding:14px 6px 12px; }
+  .mp-ds-label { font-size:13px; }
+  .mp-ds-dot { width:7px; height:7px; }
+  .mp-scroll { height:600px; padding:32px 34px 38px; gap:20px; }
+  .mp-anchor-thread { padding:16px 18px; }
+  .mp-at-label { font-size:12px; }
+  .mp-at-text { font-size:22px; }
+  .mp-at-ref { font-size:12px; }
+  .mp-return { padding:16px 18px; }
+  .mp-return-label { font-size:12px; }
+  .mp-return-title { font-size:22px; }
+  .mp-return-btn { font-size:13px; padding:7px 13px; }
+  .mp-day-name { font-size:42px; }
+  .mp-day-tag { font-size:14px; }
+  .mp-body { font-size:20px; line-height:1.8; }
+  .mp-body .mp-question { font-size:22px; padding-left:18px; }
+  .mp-body .mp-action-label { font-size:13px; }
+  .mp-body .mp-kids-prompt { padding:16px; }
+  .mp-body .mp-kids-prompt-label { font-size:13px; }
+  .mp-body .mp-kids-prompt-text { font-size:20px; }
+  .mp-return-quiet-link { font-size:14px; }
+  .mockup-caption { font-size:15px; max-width:420px; }
+
+  /* DESKTOP — larger section body & explanation text */
+  .s-sub { font-size:19px; max-width:620px; }
+  .pi-text { font-size:18px; }
+  .insight-text { font-size:clamp(19px,2.2vw,24px); }
+  .stat-desc { font-size:18px; }
+}
+
+/* ══════════════════════════
+   PHONE MOCKUP
+══════════════════════════ */
+.mockup-section {
+  background:var(--faint); padding:64px 24px;
+  display:flex; flex-direction:column; align-items:center; gap:28px;
+}
+.mockup-intro { text-align:center; }
+.mockup-label {
+  font-size:13px; letter-spacing:0.3em; text-transform:uppercase;
+  color:var(--muted); display:block; margin-bottom:8px;
+}
+.mockup-sub {
+  font-size:15px; color:var(--dim); line-height:1.6;
+}
+.mockup-phone {
+  width:100%; max-width:340px;
+  background:var(--surface); border:1px solid var(--rule-mid);
+  overflow:hidden;
+  box-shadow:0 0 0 1px var(--rule), 0 40px 80px rgba(0,0,0,0.6);
+}
+.mp-bar {
+  background:var(--black); border-bottom:1px solid var(--rule);
+  padding:12px 16px; display:flex; justify-content:space-between; align-items:center;
+  flex-shrink:0;
+}
+.mp-brand { font-family:'Bebas Neue',sans-serif; font-size:14px; letter-spacing:0.2em; color:var(--muted); }
+.mp-day { font-size:13px; letter-spacing:0.15em; text-transform:uppercase; color:var(--dim); }
+.mp-tabs {
+  display:flex; border-bottom:1px solid var(--rule); flex-shrink:0;
+}
+.mp-tab {
+  flex:1; padding:10px 6px; text-align:center;
+  font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--dim); border-right:1px solid var(--rule); cursor:pointer;
+  transition:all 0.15s; -webkit-tap-highlight-color:transparent;
+}
+.mp-tab:last-child { border-right:none; }
+.mp-tab.active { color:var(--white); background:rgba(245,242,237,0.05); }
+
+/* DAY STRIP */
+.mp-day-strip {
+  display:flex; border-bottom:1px solid var(--rule);
+  flex-shrink:0;
+}
+.mp-ds-day {
+  flex:1; display:flex; flex-direction:column; align-items:center;
+  padding:10px 4px 8px; cursor:pointer; gap:5px;
+  transition:background 0.15s; -webkit-tap-highlight-color:transparent;
+}
+.mp-ds-day.active { background:rgba(245,242,237,0.04); }
+.mp-ds-dot {
+  width:6px; height:6px; border-radius:50%;
+  background:var(--dim); transition:background 0.15s;
+}
+.mp-ds-day.active .mp-ds-dot { background:var(--white); }
+.mp-ds-label {
+  font-size:12px; letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--dim); transition:color 0.15s;
+}
+.mp-ds-day.active .mp-ds-label { color:var(--white); }
+
+/* SCROLL AREA */
+.mp-scroll {
+  height:440px; overflow-y:auto; padding:20px 20px 26px;
+  display:flex; flex-direction:column; gap:14px;
+}
+.mp-scroll::-webkit-scrollbar { width:2px; }
+.mp-scroll::-webkit-scrollbar-thumb { background:var(--rule-mid); }
+
+/* ANCHOR THREAD */
+.mp-anchor-thread {
+  background:rgba(245,242,237,0.03); border:1px solid var(--rule);
+  border-left:2px solid var(--white); padding:12px 14px;
+}
+.mp-at-label {
+  font-size:12px; letter-spacing:0.22em; text-transform:uppercase;
+  color:var(--dim); margin-bottom:6px;
+}
+.mp-at-text {
+  font-family:'DM Serif Display',serif; font-style:italic;
+  font-size:15px; color:var(--white); line-height:1.55; margin-bottom:5px;
+}
+.mp-at-ref {
+  font-size:12px; color:var(--dim); letter-spacing:0.1em;
+}
+
+/* RETURN TO MESSAGE — PROMINENT (Monday) */
+.mp-return {
+  background:var(--black); border:1px solid var(--rule-mid);
+  padding:12px 14px;
+}
+.mp-return-label {
+  font-size:12px; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--dim); margin-bottom:5px;
+}
+.mp-return-title {
+  font-family:'DM Serif Display',serif; font-style:italic;
+  font-size:15px; color:var(--muted); line-height:1.4; margin-bottom:10px;
+}
+.mp-return-links { display:flex; gap:6px; }
+.mp-return-btn {
+  font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--white); background:rgba(245,242,237,0.08);
+  border:1px solid var(--rule-mid); padding:5px 10px; cursor:pointer;
+  white-space:nowrap;
+}
+
+/* DAY HEADER */
+.mp-day-header { padding:4px 0 2px; }
+.mp-day-name {
+  font-family:'Bebas Neue',sans-serif; font-size:28px;
+  letter-spacing:0.06em; color:var(--white); line-height:1;
+}
+.mp-day-tag {
+  font-size:12px; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--muted); margin-top:3px;
+}
+
+/* BODY TEXT */
+.mp-body {
+  font-size:15px; color:var(--muted); line-height:1.75;
+}
+.mp-body p { margin-bottom:12px; }
+.mp-body p:last-child { margin-bottom:0; }
+.mp-body .mp-question {
+  font-family:'DM Serif Display',serif; font-style:italic;
+  font-size:16px; color:var(--white); line-height:1.6;
+  border-left:1px solid var(--rule-mid); padding-left:12px;
+  margin:4px 0;
+}
+.mp-body .mp-action-label {
+  font-size:12px; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--dim); margin-bottom:6px; display:block;
+}
+.mp-body .mp-kids-prompt {
+  background:var(--faint); border:1px solid var(--rule);
+  padding:12px; margin-top:8px;
+}
+.mp-body .mp-kids-prompt-label {
+  font-size:12px; letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--dim); margin-bottom:6px;
+}
+.mp-body .mp-kids-prompt-text {
+  font-family:'DM Serif Display',serif; font-style:italic;
+  font-size:15px; color:var(--white); line-height:1.55;
+}
+
+/* RETURN QUIET */
+.mp-return-quiet {
+  border-top:1px solid var(--rule); padding-top:12px; margin-top:4px;
+}
+.mp-return-quiet-link {
+  font-size:13px; letter-spacing:0.12em; color:var(--dim);
+  text-decoration:none; cursor:pointer;
+}
+
+.mockup-caption {
+  font-size:14px; color:var(--dim); text-align:center;
+  line-height:1.65; max-width:340px;
 }
 
 ::-webkit-scrollbar { width:4px; }
 ::-webkit-scrollbar-track { background:var(--black); }
 ::-webkit-scrollbar-thumb { background:var(--rule-mid); }
+
+/* ── PASTOR MOCKUP NOTES ── */
+.pmp-folder-chip {
+  font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--dim); border:1px solid var(--rule); padding:4px 9px;
+  cursor:pointer; white-space:nowrap; transition:all 0.12s; flex-shrink:0;
+}
+.pmp-folder-chip.active { color:var(--white); border-color:var(--rule-str); background:var(--faint); }
+.pmp-folder-chip::-webkit-scrollbar { display:none; }
+
+.pmp-note-row {
+  padding:10px 0; border-bottom:1px solid var(--rule); cursor:pointer;
+  border-left:2px solid transparent; padding-left:8px; margin-left:-8px;
+  transition:all 0.12s;
+}
+.pmp-note-row:hover { background:rgba(245,242,237,0.02); }
+.pmp-note-row.pinned { border-left-color:var(--gold); }
+.pmp-note-row.active { background:rgba(245,242,237,0.04); border-left-color:var(--white); }
+
+.pmp-cap-tab {
+  flex:1; padding:7px 4px; text-align:center; cursor:pointer;
+  border-bottom:2px solid transparent; font-family:'Bebas Neue',sans-serif;
+  font-size:12px; letter-spacing:0.08em; color:var(--dim); transition:all 0.12s;
+}
+.pmp-cap-tab.active { color:var(--white); border-bottom-color:var(--white); }
+
+@keyframes wp { 0%,100%{transform:scaleY(.3)} 50%{transform:scaleY(1)} }
+
+
+/* ── FLOATING CTA BAR ── */
+.float-bar {
+  position:fixed; bottom:0; left:0; right:0; z-index:80;
+  background:var(--white); color:var(--black);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 20px; gap:12px;
+  transform:translateY(100%); transition:transform 0.3s cubic-bezier(0.16,1,0.3,1);
+  border-top:1px solid rgba(10,10,10,0.15);
+}
+.float-bar.show { transform:translateY(0); }
+.float-bar.hide { transform:translateY(100%); }
+.fb-left { display:flex; flex-direction:column; gap:2px; }
+.fb-title { font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:0.1em; color:var(--black); line-height:1; }
+.fb-sub { font-size:12px; color:rgba(10,10,10,0.5); letter-spacing:0.08em; }
+.fb-actions { display:flex; gap:6px; flex-shrink:0; }
+.fb-demo {
+  background:none; border:1px solid rgba(10,10,10,0.25);
+  color:rgba(10,10,10,0.6); padding:9px 16px; cursor:pointer;
+  font-family:'Bebas Neue',sans-serif; font-size:14px; letter-spacing:0.12em;
+  transition:all 0.15s; white-space:nowrap;
+}
+.fb-demo:hover { border-color:rgba(10,10,10,0.5); color:var(--black); }
+.fb-cta {
+  background:var(--black); color:var(--white); border:none;
+  padding:9px 20px; cursor:pointer;
+  font-family:'Bebas Neue',sans-serif; font-size:14px; letter-spacing:0.12em;
+  transition:opacity 0.15s; white-space:nowrap;
+}
+.fb-cta:hover { opacity:0.85; }
+.fb-close {
+  background:none; border:none; color:rgba(10,10,10,0.35);
+  font-size:18px; cursor:pointer; padding:0 0 0 4px; flex-shrink:0;
+  transition:color 0.15s; line-height:1;
+}
+.fb-close:hover { color:var(--black); }
+
 </style>
 </head>
 <body>
@@ -643,12 +925,13 @@ footer {
 <nav id="nav">
   <a href="#" class="nav-logo">
     <span class="nav-logo-top">The Sunday Thread</span>
-    <span class="nav-logo-bottom">One sermon. All week. Every home.</span>
+    <span class="nav-logo-bottom">Your sermon, taught daily.</span>
   </a>
   <div class="nav-desktop">
-    <a href="#how"     class="nav-link">How It Works</a>
-    <a href="#pastor"  class="nav-link">For Pastors</a>
+    <a href="#mockup" class="nav-link">How It Works</a>
+    <a href="#pastor"  class="nav-link">What's in it for you?</a>
     <a href="#pricing" class="nav-link">Pricing</a>
+    <a href="sunday-thread-product.html" class="nav-link" style="color:var(--white)">See It</a>
   </div>
   <a href="#waitlist" class="nav-cta">Get Early Access</a>
 </nav>
@@ -657,16 +940,18 @@ footer {
 <section class="hero">
   <div class="hero-thread"></div>
 
-  <p class="hero-eyebrow">One sermon. All week. Every home.</p>
+  <p class="hero-eyebrow">Your sermon, taught daily. Because Sunday doesn't end at the door.</p>
 
   <div class="hero-logo-display">
     <div class="hero-the">The</div>
-    <div class="hero-sunday">Sunday</div>
-    <div class="hero-thread-word">Thread.</div>
+    <div class="hero-sunday-row">
+      <div class="hero-sunday">Sunday</div>
+      <div class="hero-thread-word">Thread.</div>
+    </div>
   </div>
 
   <div class="hero-sub">
-    <p class="hero-sub-text">Your sermon automatically becomes devotional content for adults, teens, and children — so every family in your church is formed by the same Word all week long.</p>
+    <p class="hero-sub-text">What happens to your sermon on Monday morning? Most congregations never find out. The service ends. The week gets loud. The Sunday Thread keeps the word alive — just one upload, and every person in your church receives something from your sermon every single day until Sunday comes back around.</p>
     <div class="hero-verse">
       <strong style="color:var(--muted);font-weight:400">"Until Christ is formed in you."</strong><br>
       Galatians 4:19
@@ -675,114 +960,330 @@ footer {
 
   <div class="hero-actions">
     <a href="#waitlist" class="btn-white">Get Early Access</a>
-    <a href="#how"      class="btn-ghost">See how it works ↓</a>
+    <a href="#mockup"   class="btn-ghost">See how it works ↓</a>
   </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PHONE MOCKUP -->
+<section class="mockup-section">
+  <div class="mockup-intro reveal">
+    <span class="mockup-label">What your congregation receives — every day</span>
+    <p class="mockup-sub">Tap any day. Switch any version. This is the actual product.</p>
+    <p style="font-family:'DM Serif Display',serif;font-style:italic;font-size:15px;color:var(--muted);margin-top:10px;line-height:1.6">One verse. Six days. Three versions. Every person.<br><span style="font-size:12px;letter-spacing:0.08em;font-style:normal;color:var(--dim)">Galatians 4:19 — generated as a full week of content below.</span></p>
+  </div>
+
+  <div class="mockup-phone reveal" id="mockup">
+
+    <!-- TOP BAR -->
+    <div class="mp-bar">
+      <span class="mp-brand">The Sunday Thread</span>
+      <span class="mp-day" id="mp-day-label">Mon · Anchor · Gal 4:19</span>
+    </div>
+
+    <!-- VERSION TABS -->
+    <div class="mp-tabs">
+      <div class="mp-tab active" onclick="setVersion('adult',this)">Adult</div>
+      <div class="mp-tab" onclick="setVersion('teen',this)">Teen</div>
+      <div class="mp-tab" onclick="setVersion('kids',this)">Kids</div>
+    </div>
+
+    <!-- DAY STRIP -->
+    <div class="mp-day-strip">
+      <div class="mp-ds-day active" onclick="setDay(0,this)"><div class="mp-ds-dot"></div><div class="mp-ds-label">Mon</div></div>
+      <div class="mp-ds-day" onclick="setDay(1,this)"><div class="mp-ds-dot"></div><div class="mp-ds-label">Tue</div></div>
+      <div class="mp-ds-day" onclick="setDay(2,this)"><div class="mp-ds-dot"></div><div class="mp-ds-label">Wed</div></div>
+      <div class="mp-ds-day" onclick="setDay(3,this)"><div class="mp-ds-dot"></div><div class="mp-ds-label">Thu</div></div>
+      <div class="mp-ds-day" onclick="setDay(4,this)"><div class="mp-ds-dot"></div><div class="mp-ds-label">Fri</div></div>
+      <div class="mp-ds-day" onclick="setDay(5,this)"><div class="mp-ds-dot"></div><div class="mp-ds-label">Sat</div></div>
+    </div>
+
+    <!-- CONTENT AREA -->
+    <div class="mp-scroll" id="mp-scroll">
+
+      <!-- ANCHOR THREAD — always visible -->
+      <div class="mp-anchor-thread">
+        <div class="mp-at-label">This week's anchor</div>
+        <div class="mp-at-text">"You are not being managed by God. You are being formed by Him."</div>
+        <div class="mp-at-ref">Galatians 4:19</div>
+      </div>
+
+      <!-- RETURN TO MESSAGE — Monday prominent, other days quiet -->
+      <div class="mp-return" id="mp-return-prominent">
+        <div class="mp-return-label">This week's message</div>
+        <div class="mp-return-title">Until Christ Is Formed In You</div>
+        <div class="mp-return-links">
+          <span class="mp-return-btn">▶ Watch</span>
+          <span class="mp-return-btn">◉ Listen</span>
+          <span class="mp-return-btn">≡ Notes</span>
+        </div>
+      </div>
+
+      <!-- DAY HEADER -->
+      <div class="mp-day-header">
+        <div class="mp-day-name" id="mp-day-name">Monday</div>
+        <div class="mp-day-tag" id="mp-day-tag">Anchor</div>
+      </div>
+
+      <!-- CONTENT BODY -->
+      <div class="mp-body" id="mp-body"></div>
+
+      <!-- RETURN QUIET — every day except Monday -->
+      <div class="mp-return-quiet" id="mp-return-quiet" style="display:none">
+        <a class="mp-return-quiet-link">Return to Sunday's message ↗</a>
+      </div>
+
+    </div>
+  </div>
+
+  <p class="mockup-caption reveal">Six days. Three versions. One thread running through all of it — visible every day.</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- PASTOR MOCKUP SECTION -->
+<section class="mockup-section" style="background:var(--black)">
+  <div class="mockup-intro reveal">
+    <span class="mockup-label">What you see — every week</span>
+    <p class="mockup-sub">Tap any tab. This is the actual pastor dashboard.</p>
+    <p style="font-family:'DM Serif Display',serif;font-style:italic;font-size:15px;color:var(--muted);margin-top:10px;line-height:1.6">The Study. The generated week. The questions your flock is carrying.<br><span style="font-size:12px;letter-spacing:0.08em;font-style:normal;color:var(--dim)">The word that comes back to the shepherd — every week.</span></p>
+  </div>
+
+  <div class="mockup-phone reveal" id="pastor-mockup" style="width:100%">
+
+    <!-- PASTOR TOP BAR -->
+    <div class="mp-bar">
+      <span class="mp-brand">The Sunday Thread</span>
+      <span class="mp-day" id="pmp-bar-label">Pastor Dashboard</span>
+    </div>
+
+    <!-- PASTOR TABS -->
+    <div class="mp-tabs">
+      <div class="mp-tab active" onclick="setPastorTab('study',this)">Study</div>
+      <div class="mp-tab" onclick="setPastorTab('week',this)">
+        <span style="position:relative">This Week<span style="position:absolute;top:-6px;right:-10px;background:var(--gold);color:var(--black);font-size:10px;padding:1px 4px;font-family:'Bebas Neue',sans-serif;letter-spacing:0.06em">6</span></span>
+      </div>
+      <div class="mp-tab" onclick="setPastorTab('questions',this)">
+        <span style="position:relative">Questions<span style="position:absolute;top:-6px;right:-10px;background:var(--gold);color:var(--black);font-size:10px;padding:1px 4px;font-family:'Bebas Neue',sans-serif;letter-spacing:0.06em">9</span></span>
+      </div>
+      <div class="mp-tab" onclick="setPastorTab('shepherd',this)">Shepherd</div>
+    </div>
+
+    <!-- PASTOR CONTENT AREA -->
+    <div class="mp-scroll" id="pmp-scroll" style="height:420px">
+
+      <!-- STUDY PANEL -->
+      <div id="pmp-study">
+
+        <!-- Header row -->
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:0.08em;color:var(--white)" id="pmp-folder-name">All Notes</div>
+          <button onclick="pmpNewNote()" style="background:var(--white);color:var(--black);border:none;padding:5px 10px;cursor:pointer;font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:0.1em">+ New</button>
+        </div>
+
+        <!-- Search -->
+        <input id="pmp-search" type="text" placeholder="Search notes..." oninput="pmpSearchNotes(this.value)"
+          style="width:100%;background:var(--surface);border:1px solid var(--rule);color:var(--white);font-family:'DM Sans',sans-serif;font-size:12px;padding:7px 10px;outline:none;margin-bottom:8px">
+
+        <!-- Folders -->
+        <div style="display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--rule)" id="pmp-folder-strip">
+          <div onclick="pmpSelectFolder('all',this)" class="pmp-folder-chip active">All Notes <span style="color:var(--dim)">7</span></div>
+          <div onclick="pmpSelectFolder('galatians',this)" class="pmp-folder-chip">Galatians Series <span style="color:var(--dim)">3</span></div>
+          <div onclick="pmpSelectFolder('vision',this)" class="pmp-folder-chip">Church Vision <span style="color:var(--dim)">2</span></div>
+          <div onclick="pmpSelectFolder('ideas',this)" class="pmp-folder-chip">Ideas <span style="color:var(--dim)">2</span></div>
+          <div onclick="pmpSelectFolder('inbox',this)" class="pmp-folder-chip">Inbox <span style="color:var(--dim)">0</span></div>
+        </div>
+
+        <!-- Note list -->
+        <div id="pmp-note-list"></div>
+
+      </div>
+
+      <!-- NOTE OPEN PANEL -->
+      <div id="pmp-note" style="display:none">
+
+        <!-- Note header -->
+        <div style="display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin-bottom:10px">
+          <button onclick="pmpCloseNote()" style="background:none;border:none;color:var(--muted);font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:0.08em;cursor:pointer;padding:0">‹ Notes</button>
+          <div style="flex:1"></div>
+          <button id="pmp-pin-btn" onclick="pmpTogglePin()" style="background:none;border:none;font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:0.1em;color:var(--dim);cursor:pointer">Pin</button>
+          <button onclick="pmpToast('Exported as PDF')" style="background:none;border:none;font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:0.1em;color:var(--dim);cursor:pointer">Export</button>
+        </div>
+
+        <!-- Note folder chip -->
+        <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--dim);border:1px solid var(--rule);padding:2px 8px;display:inline-block;margin-bottom:8px" id="pmp-note-chip">Galatians Series</div>
+
+        <!-- Title — editable -->
+        <div contenteditable="true" id="pmp-note-title-edit"
+          style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:0.04em;color:var(--white);outline:none;margin-bottom:4px;min-height:24px"
+          data-placeholder="Title"></div>
+
+        <!-- Meta -->
+        <div style="font-size:11px;color:var(--dim);letter-spacing:0.08em;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--rule)" id="pmp-note-meta-edit">Today · Galatians Series</div>
+
+        <!-- Body — editable textarea -->
+        <textarea id="pmp-note-body-edit"
+          style="width:100%;background:transparent;border:none;color:var(--white);font-family:'DM Serif Display',serif;font-style:italic;font-size:14px;line-height:1.8;outline:none;resize:none;min-height:100px;display:block;margin-bottom:10px"
+          placeholder="Start writing..." oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
+
+        <!-- Attachments -->
+        <div id="pmp-note-attachments"></div>
+
+        <!-- Congregation hint -->
+        <div id="pmp-cong-hint" style="display:none;padding:10px 12px;border:1px solid var(--rule);border-left:2px solid var(--dim);cursor:pointer;margin-bottom:10px" onclick="pmpToast('Viewing congregation questions related to this note')">
+          <div style="font-size:12px;color:var(--dim);line-height:1.5">3 members asked something related to this — tap to see their questions.</div>
+        </div>
+
+        <!-- Capture bar -->
+        <div style="border-top:1px solid var(--rule);padding-top:10px;margin-top:4px">
+          <div style="display:flex;border-bottom:1px solid var(--rule);margin-bottom:8px" id="pmp-capture-tabs">
+            <div class="pmp-cap-tab active" onclick="pmpSwitchCapture('text',this)">Text</div>
+            <div class="pmp-cap-tab" onclick="pmpSwitchCapture('voice',this)">Voice</div>
+            <div class="pmp-cap-tab" onclick="pmpSwitchCapture('link',this)">Link</div>
+          </div>
+
+          <!-- Text capture -->
+          <div id="pmp-cap-text" style="display:flex;gap:6px;align-items:flex-end">
+            <textarea id="pmp-cap-text-in" rows="1"
+              style="flex:1;background:transparent;border:none;border-bottom:1px solid var(--rule-mid);color:var(--white);font-family:'DM Serif Display',serif;font-style:italic;font-size:13px;padding:4px 0 6px;outline:none;resize:none;min-height:28px;line-height:1.5"
+              placeholder="Add a thought, verse, one-liner..."
+              oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
+            <button onclick="pmpAddText()" style="background:none;border:1px solid var(--rule-mid);color:var(--muted);padding:5px 10px;cursor:pointer;font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:0.08em;flex-shrink:0">Add</button>
+          </div>
+
+          <!-- Voice capture -->
+          <div id="pmp-cap-voice" style="display:none">
+            <div style="display:flex;align-items:center;gap:10px">
+              <button id="pmp-rec-btn" onclick="pmpToggleRecord()" style="background:var(--white);color:var(--black);border:none;padding:8px 16px;cursor:pointer;font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:0.1em;flex-shrink:0">Record</button>
+              <div>
+                <div id="pmp-rec-status" style="font-size:12px;color:var(--dim);line-height:1.5">Tap to record. Saves as transcript + audio.</div>
+                <div id="pmp-rec-wave" style="display:flex;align-items:flex-end;gap:2px;height:12px;opacity:0;margin-top:3px">
+                  <div style="width:2px;background:var(--green);border-radius:1px;animation:wp .7s ease-in-out infinite;height:4px"></div>
+                  <div style="width:2px;background:var(--green);border-radius:1px;animation:wp .7s ease-in-out infinite .1s;height:8px"></div>
+                  <div style="width:2px;background:var(--green);border-radius:1px;animation:wp .7s ease-in-out infinite .2s;height:12px"></div>
+                  <div style="width:2px;background:var(--green);border-radius:1px;animation:wp .7s ease-in-out infinite .15s;height:6px"></div>
+                  <div style="width:2px;background:var(--green);border-radius:1px;animation:wp .7s ease-in-out infinite .05s;height:10px"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Link capture -->
+          <div id="pmp-cap-link" style="display:none">
+            <div style="display:flex;gap:6px;align-items:center">
+              <input id="pmp-link-in" type="url" placeholder="Paste YouTube, article, sermon..."
+                style="flex:1;background:transparent;border:none;border-bottom:1px solid var(--rule-mid);color:var(--white);font-family:'DM Sans',sans-serif;font-size:13px;padding:4px 0 6px;outline:none">
+              <button onclick="pmpAddLink()" style="background:none;border:1px solid var(--rule-mid);color:var(--muted);padding:5px 10px;cursor:pointer;font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:0.08em;flex-shrink:0">Add</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- THIS WEEK PANEL -->
+      <div id="pmp-week" style="display:none">
+        <div style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Until Christ Is Formed · Galatians 4:19</div>
+        <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--white)">147 members</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--muted)">·</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--white)">81% open rate</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--muted)">·</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--white)">6 days ready</div>
+        </div>
+        <div id="pmp-week-rows"></div>
+        <div onclick="pmpToast('Week published to 147 members')" style="margin-top:8px;padding:14px;background:var(--white);color:var(--black);font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:0.12em;text-align:center;cursor:pointer">Publish Full Week</div>
+      </div>
+
+      <!-- QUESTIONS PANEL -->
+      <div id="pmp-questions" style="display:none">
+        <div style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;padding-bottom:10px;border-bottom:1px solid var(--rule)">Names permanently stripped. You see their hearts — never who they are.</div>
+        <div id="pmp-q-list"></div>
+      </div>
+
+      <!-- SHEPHERD PANEL -->
+      <div id="pmp-shepherd" style="display:none">
+        <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--dim);border:1px solid var(--rule);padding:3px 8px;display:inline-block;margin-bottom:10px">Private</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:0.03em;line-height:0.9;margin-bottom:8px;color:var(--white)">FOR YOU.<br>ALONE.</div>
+        <div style="font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:14px">Written from what you preached. Shaped by what your flock carried this week.</div>
+
+        <!-- Saturday / Sunday toggle -->
+        <div style="display:flex;border:1px solid var(--rule);margin-bottom:14px">
+          <div id="pmp-shep-sat-tab" onclick="pmpShepherdTab('sat')" style="flex:1;padding:10px 8px;text-align:center;cursor:pointer;border-bottom:2px solid var(--white);background:var(--faint)">
+            <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--white)">Saturday</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px">Your Flock</div>
+          </div>
+          <div id="pmp-shep-sun-tab" onclick="pmpShepherdTab('sun')" style="flex:1;padding:10px 8px;text-align:center;cursor:pointer;border-bottom:2px solid transparent">
+            <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--dim)">Sunday Eve</div>
+            <div style="font-size:11px;color:var(--dim);margin-top:2px">The Word Back</div>
+          </div>
+        </div>
+
+        <div id="pmp-shep-sat-content">
+          <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">What Your Congregation Carried This Week</div>
+          <div style="background:var(--faint);border:1px solid var(--rule);border-left:2px solid var(--white);padding:12px 14px;margin-bottom:3px">
+            <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:5px">What hit them</div>
+            <div style="font-family:'DM Serif Display',serif;font-size:13px;color:var(--white);line-height:1.65">The phrase that landed hardest: "You are not being managed by God. You are being formed by Him." Several noted they have been performing their faith for years without knowing it.</div>
+          </div>
+          <div style="background:var(--faint);border:1px solid var(--rule);padding:12px 14px;margin-bottom:3px">
+            <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:5px">What they asked</div>
+            <div style="font-family:'DM Serif Display',serif;font-size:13px;color:var(--muted);line-height:1.65">Nine questions had the same root: "How do I know if what I am feeling is genuine formation or just discipline?" Your flock knows the difference. They just don't know which one they're in.</div>
+          </div>
+          <div style="background:var(--faint);border:1px solid var(--rule);border-left:2px solid rgba(201,168,76,0.6);padding:12px 14px">
+            <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:5px">For Sunday</div>
+            <div style="font-family:'DM Serif Display',serif;font-size:13px;color:var(--muted);line-height:1.65">They are walking in tomorrow exhausted from performing. Preach rest. Preach surrender. Give them permission to stop.</div>
+          </div>
+        </div>
+
+        <div id="pmp-shep-sun-content" style="display:none">
+          <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Sunday Evening</div>
+          <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:14px;color:var(--white);line-height:1.8;margin-bottom:12px;border-bottom:1px solid var(--rule);padding-bottom:12px">You preached Galatians 4:19 today. You told them they are not being managed by God — they are being formed by Him. You were right.</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:12px">But here is what you did not say from the pulpit: formation is also happening in you. The anguish Paul describes is what it costs to stay present to people who are slow to change. You have been in labor for some of your people for years. That is not failure. That is exactly what Paul described.</div>
+          <div style="border:1px solid var(--rule-mid);border-left:2px solid var(--white);padding:12px 14px;margin-bottom:12px">
+            <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:5px">Thread for next week</div>
+            <div style="font-family:'DM Serif Display',serif;font-style:italic;font-size:13px;color:var(--white);line-height:1.65">Romans 8:29. 2 Corinthians 3:18. Galatians 4:19 may be the seed of a series on formation that your congregation has been waiting for without knowing it.</div>
+          </div>
+          <div style="font-size:12px;color:var(--dim)">Rest well. You gave something real today.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <p class="mockup-caption reveal">The Study. The week. The questions. The word back to the shepherd — every week, automatically.</p>
 </section>
 
 <div class="divider"></div>
 
 <!-- THE PROBLEM -->
 <section class="pad">
-  <div class="reveal">
-    <span class="s-label">The Gap Every Pastor Feels</span>
-    <h2 class="s-title" style="font-size:clamp(36px,10vw,64px)">THE SERMON ENDS.<br>THE WEEK BEGINS.<br>MOST CHURCHES<br>GO SILENT.</h2>
+    <h2 class="s-title" style="font-size:clamp(36px,10vw,64px)">YOUR SERMON,<br>TAUGHT DAILY.<br>BECAUSE SUNDAY<br>DOESN’T END<br>AT THE DOOR.</h2>
   </div>
   <div style="display:flex;flex-direction:column;gap:3px;margin-top:36px" class="reveal">
 
     <div style="background:var(--surface);border:1px solid var(--rule);padding:28px 24px">
       <div style="font-family:'Bebas Neue',sans-serif;font-size:64px;line-height:1;color:var(--white);margin-bottom:8px">90%</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.7">of a sermon is forgotten within a week without reinforcement. Learning science has documented this for decades. The Sunday Thread keeps the message alive every day — so what was preached on Sunday is still working on Saturday.</div>
-      <div style="font-size:10px;color:var(--dim);margin-top:10px;letter-spacing:0.05em">Source: Retention research / Ebbinghaus forgetting curve</div>
+      <div class="stat-desc" style="color:var(--muted);line-height:1.7">of a sermon is forgotten within a week. Sunday's message disappears before Monday ends.</div>
+      <div style="font-size:12px;color:var(--dim);margin-top:10px;letter-spacing:0.05em">Source: Ebbinghaus forgetting curve</div>
     </div>
 
     <div style="background:var(--surface);border:1px solid var(--rule);padding:28px 24px">
       <div style="font-family:'Bebas Neue',sans-serif;font-size:64px;line-height:1;color:var(--white);margin-bottom:8px">12%</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.7">of Christian parents regularly have devotions or Bible study with their children. Not because they don't love God or their kids — but because nobody ever gave them a starting point. The Sunday Thread gives them one, already written, every single day.</div>
-      <div style="font-size:10px;color:var(--dim);margin-top:10px;letter-spacing:0.05em">Source: Barna Group</div>
+      <div class="stat-desc" style="color:var(--muted);line-height:1.7">of Christian parents regularly have devotions with their children. Not because they don't care — because nobody gave them a starting point.</div>
+      <div style="font-size:12px;color:var(--dim);margin-top:10px;letter-spacing:0.05em">Source: Barna Group</div>
     </div>
 
     <div style="background:var(--surface);border:1px solid var(--rule);padding:28px 24px">
       <div style="font-family:'Bebas Neue',sans-serif;font-size:64px;line-height:1;color:var(--white);margin-bottom:8px">38%</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.7">of practicing Christians say they feel spiritually stagnant. They are in the seats every Sunday. They just need the thread to keep going when they leave the building. That is exactly what The Sunday Thread does.</div>
-      <div style="font-size:10px;color:var(--dim);margin-top:10px;letter-spacing:0.05em">Source: Barna Group</div>
+      <div class="stat-desc" style="color:var(--muted);line-height:1.7">of practicing Christians feel spiritually stagnant. They show up every Sunday. The thread just stops when they leave.</div>
+      <div style="font-size:12px;color:var(--dim);margin-top:10px;letter-spacing:0.05em">Source: Barna Group</div>
     </div>
 
     <div style="background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--white);padding:28px 24px">
       <div style="font-family:'Bebas Neue',sans-serif;font-size:64px;line-height:1;color:var(--white);margin-bottom:8px">60 seconds</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.7">That's all a pastor gives. One upload — audio, video, notes, voice memo, anything. The Sunday Thread generates 18 pieces of discipleship content from that one upload — six days, three versions, every generation — automatically.</div>
-      <div style="font-size:10px;color:var(--dim);margin-top:10px;letter-spacing:0.05em">Product fact — verifiable at thesundaythread.com</div>
+      <div class="stat-desc" style="color:var(--muted);line-height:1.7">That's all the pastor gives. One upload — anything. 18 pieces of content generate automatically. Six days. Three versions. Every person.</div>
     </div>
 
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- HOW THE THREAD WORKS -->
-<section class="thread-section" id="how">
-  <div class="thread-intro reveal">
-    <span class="s-label">How The Thread Works</span>
-    <h2 class="s-title">ONE SERMON.<br>THREE VERSIONS.<br>ALL WEEK LONG.</h2>
-    <p class="s-sub">Pastor uploads the sermon Sunday. The Sunday Thread generates three complete week-long tracks automatically — Adult, Teen, and Kids. Every member sees all three. The thread runs through the whole family all week.</p>
-  </div>
-
-  <div class="thread-visual reveal">
-    <div class="tv-node">
-      <div class="tv-dot-col"><div class="tv-dot">S</div></div>
-      <div class="tv-content">
-        <div class="tv-day">SUN</div>
-        <div class="tv-tag">The Word</div>
-        <div class="tv-text">Pastor uploads. All three versions generate automatically.</div>
-      </div>
-    </div>
-    <div class="tv-node">
-      <div class="tv-dot-col"><div class="tv-dot">M</div></div>
-      <div class="tv-content">
-        <div class="tv-day">MON</div>
-        <div class="tv-tag">Anchor</div>
-        <div class="tv-text">One truth. Three depths. The week's foundation delivered.</div>
-      </div>
-    </div>
-    <div class="tv-node">
-      <div class="tv-dot-col"><div class="tv-dot">T</div></div>
-      <div class="tv-content">
-        <div class="tv-day">TUE</div>
-        <div class="tv-tag">Study</div>
-        <div class="tv-text">Deeper into the passage. Adults, teens, and kids each go further.</div>
-      </div>
-    </div>
-    <div class="tv-node">
-      <div class="tv-dot-col"><div class="tv-dot">W</div></div>
-      <div class="tv-content">
-        <div class="tv-day">WED</div>
-        <div class="tv-tag">Reflect</div>
-        <div class="tv-text">Midweek. One question per version. Small group guide ready.</div>
-      </div>
-    </div>
-    <div class="tv-node">
-      <div class="tv-dot-col"><div class="tv-dot">T</div></div>
-      <div class="tv-content">
-        <div class="tv-day">THU</div>
-        <div class="tv-tag">Family</div>
-        <div class="tv-text">The bridge day. One dinner table conversation for the whole family.</div>
-      </div>
-    </div>
-    <div class="tv-node">
-      <div class="tv-dot-col"><div class="tv-dot">F</div></div>
-      <div class="tv-content">
-        <div class="tv-day">FRI</div>
-        <div class="tv-tag">Act</div>
-        <div class="tv-text">One concrete action per version. Do it before Sunday.</div>
-      </div>
-    </div>
-    <div class="tv-node">
-      <div class="tv-dot-col"><div class="tv-dot">S</div></div>
-      <div class="tv-content">
-        <div class="tv-day">SAT</div>
-        <div class="tv-tag">Prepare</div>
-        <div class="tv-text">Prepare your heart. The thread ties back to Sunday.</div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -791,9 +1292,9 @@ footer {
 <!-- THREE VERSIONS -->
 <section class="pad">
   <div class="reveal">
-    <span class="s-label">What Gets Generated Automatically</span>
-    <h2 class="s-title">THE SAME TRUTH.<br>THREE VOICES.</h2>
-    <p class="s-sub">One sermon upload. Three complete week-long tracks written for exactly where each person is. Every member sees all three — always.</p>
+    <span class="s-label">What Gets Generated Automatically?</span>
+    <h2 class="s-title">YOUR SERMON,<br>TAUGHT DAILY.<br>BECAUSE SUNDAY<br>DOESN’T END<br>AT THE DOOR.</h2>
+    <p class="s-sub">One sermon. Three voices. Every person in your church receives all three — always. The truth lands where they are.</p>
   </div>
 
   <div class="versions-stack reveal">
@@ -803,9 +1304,9 @@ footer {
         <div class="vc-who">Adult</div>
         <span class="vc-badge">Auto-generated</span>
       </div>
-      <div class="vc-desc">Full theological depth. Written in the pastor's voice. The adult version feeds the parent deeply — which naturally equips them to teach the teen and kids versions to their family.</div>
+      <div class="vc-desc">Full depth. Written in the pastor's voice. Every member receives this. The person who reads it deeply carries it into every relationship in their life — because they lived it first.</div>
       <div class="vc-sample">
-        <div class="vcs-label">Sample · Monday · Acts 1:8</div>
+        <div class="vcs-label">Anonymous · Monday · Galatians 4:19</div>
         <div class="vcs-text">"The mission of God didn't pause when Jesus ascended. It transferred to ordinary people filled with an extraordinary Spirit. Stop waiting to feel ready. The Holy Spirit already qualified you."</div>
       </div>
     </div>
@@ -815,9 +1316,9 @@ footer {
         <div class="vc-who">Teen</div>
         <span class="vc-badge">Auto-generated</span>
       </div>
-      <div class="vc-desc">Same passage. Same week. Written for a teenager — honest, direct, no talking down. Addresses faith in their actual world. Parents get conversation openers, not interrogation scripts.</div>
+      <div class="vc-desc">Same passage. Same week. Written for a 13–17 year old — honest, direct, no talking down. Faith in their actual world, not a version adults wrote for themselves.</div>
       <div class="vc-sample">
-        <div class="vcs-label">Sample · Monday · Acts 1:8</div>
+        <div class="vcs-label">Anonymous · Monday · Galatians 4:19</div>
         <div class="vcs-text">"You already know something worth saying. The reason you don't talk about it isn't because you don't believe it. It's because you care too much about what people think."</div>
       </div>
     </div>
@@ -827,9 +1328,9 @@ footer {
         <div class="vc-who">Kids</div>
         <span class="vc-badge">Auto-generated</span>
       </div>
-      <div class="vc-desc">Same passage. Same week. Simple, story-driven, age-appropriate. Parents get daily questions, a Thursday family activity, and a bedtime prayer — already written. Just use it.</div>
+      <div class="vc-desc">Same passage. Same week. Simple, story-driven, age-appropriate. Whoever is reading with a child — parent, grandparent, mentor — gets daily questions, an activity, and a bedtime prayer, already written. Just use it.</div>
       <div class="vc-sample">
-        <div class="vcs-label">Sample · Monday · Acts 1:8</div>
+        <div class="vcs-label">Anonymous · Monday · Galatians 4:19</div>
         <div class="vcs-text">"Before Jesus went to heaven, He gave His friends the most important job in the world — tell everyone about Him. That same job and that same power belongs to us too."</div>
       </div>
     </div>
@@ -838,180 +1339,102 @@ footer {
 
   <div class="insight reveal">
     <div class="insight-label">The Theology Behind The Sunday Thread</div>
-    <div class="insight-text">"The parent who understands the adult version deeply is already equipped to teach the teen and kids versions to their family — because they lived it first. The Sunday Thread doesn't replace the parent as discipler. It makes them one."</div>
-    <div class="insight-ref">Deuteronomy 6:6–7 — "These words shall be on your heart... talk of them when you walk, when you lie down, when you rise."</div>
+    <div class="insight-text">Formed people form others. That's Deuteronomy 6. That's the whole product.</div>
+    <div class="insight-ref">"These words shall be on your heart... talk of them when you walk, when you lie down, when you rise." — Deuteronomy 6:6–7</div>
+  </div>
+
+  <div style="background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--white);padding:32px 24px;margin-top:3px" class="reveal">
+    <div style="font-size:12px;letter-spacing:0.28em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">For Every Member Who Wants to Go Further</div>
+    <h3 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,8vw,52px);line-height:0.95;letter-spacing:0.02em;margin-bottom:16px">THEIR PASTOR<br>IN THEIR POCKET.<br>EVERY DAY.</h3>
+    <p style="font-size:14px;color:var(--muted);line-height:1.8">Every day's content includes Ask Deeper. A member taps it, asks their question, and gets an answer in the pastor's voice — rooted in Sunday's scripture, instantly. The pastor never has to do a thing.</p>
   </div>
 </section>
 
 <div class="divider"></div>
 
-<!-- PASTOR MODES -->
+<!-- PASTOR MODES — COLLAPSED -->
 <section class="pad" style="background:var(--faint)" id="pastor">
   <div class="reveal">
-    <span class="s-label">For the Pastor</span>
-    <h2 class="s-title">AS HANDS-ON<br>OR HANDS-OFF<br>AS YOU WANT.</h2>
-    <p class="s-sub">Every pastor is different. Some want full control. Some want to upload and walk away. The Sunday Thread works both ways — and you can switch anytime.</p>
+    <span class="s-label">What's in it for you?</span>
+    <h2 class="s-title">YOUR SERMON,<br>TAUGHT DAILY.<br>BECAUSE SUNDAY<br>DOESN’T END<br>AT THE DOOR.</h2>
+    <p class="s-sub">Some pastors upload and walk away. Some want to touch every word. The Sunday Thread works both ways — and you can change your mind anytime.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:3px;margin-top:24px" class="reveal">
+    <div style="background:var(--surface);border:1px solid var(--rule);padding:20px 22px;display:flex;align-items:flex-start;gap:16px">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:0.14em;color:var(--white);flex-shrink:0;padding-top:2px">Autopilot</div>
+      <div class="stat-desc" style="color:var(--muted);line-height:1.65">Upload. Walk away. One SMS approval before Monday. Sunday evening summary to your phone. Never open a dashboard.</div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--rule);padding:20px 22px;display:flex;align-items:flex-start;gap:16px">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:0.14em;color:var(--white);flex-shrink:0;padding-top:2px">Studio</div>
+      <div class="stat-desc" style="color:var(--muted);line-height:1.65">Full dashboard. Edit every day across all three versions. Analytics, anonymous flock questions, and complete control over every word that goes out.</div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- FLOCK QUESTIONS -->
+<section class="pad" id="flock" style="background:var(--faint)">
+  <div class="reveal">
+    <span class="s-label">The Feature Every Pastor Needs</span>
+    <h2 class="s-title">YOUR SERMON,<br>TAUGHT DAILY.<br>BECAUSE SUNDAY<br>DOESN’T END<br>AT THE DOOR.</h2>
+    <p class="s-sub">Every week, your congregation is carrying something they will never say out loud. The Sunday Thread gives them somewhere to put it — and brings it to you, without ever telling you who it came from.</p>
   </div>
 
-  <div class="modes-stack reveal">
-
-    <div class="mode-card autopilot">
-      <div class="mc-mode">Autopilot Mode</div>
-      <h3 class="mc-title">Upload. Walk away. The thread keeps going.</h3>
-      <p class="mc-text">Upload your sermon in under 60 seconds. The Sunday Thread generates everything, schedules it, and sends it automatically. You get one text when it's done and a Sunday evening summary of how your flock engaged.</p>
-      <div class="mc-list">
-        <div class="mc-item">60-second upload — any format</div>
-        <div class="mc-item">All three versions auto-generated</div>
-        <div class="mc-item">Schedules and sends itself</div>
-        <div class="mc-item">One SMS approval before Monday</div>
-        <div class="mc-item">Sunday evening summary to your phone</div>
-        <div class="mc-item">Never open a dashboard</div>
+  <div style="display:flex;flex-direction:column;gap:3px;margin-top:40px" class="reveal">
+    <div style="background:var(--surface);border:1px solid var(--rule);padding:28px 24px">
+      <div style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:16px">Those questions reach you every week. Tagged by how they attend — in person, online, or by campus. You see what they're carrying. You never see who they are.</div>
+      <div style="background:var(--faint);border:1px solid var(--rule);padding:16px;margin-bottom:16px">
+        <div style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--dim);margin-bottom:10px">What you see</div>
+        <div style="font-size:14px;color:var(--muted);line-height:2">
+          <span style="color:var(--white)">Anonymous</span> · In Person · Monday · Galatians 4:19<br>
+          <span style="color:var(--white)">Anonymous</span> · Online Attendee · Wednesday<br>
+          <span style="color:var(--white)">Anonymous</span> · Eastside Campus · Thursday
+        </div>
       </div>
+      <div style="font-size:14px;color:var(--dim);line-height:1.7">Names permanently stripped. You see their hearts — never who they are.</div>
     </div>
 
-    <div class="mode-card studio">
-      <div class="mc-mode">Studio Mode</div>
-      <h3 class="mc-title">Full control. Every word. Every day.</h3>
-      <p class="mc-text">Full dashboard with editing tools for every day across all three versions. Analytics, anonymous flock questions, AI sermon series planner, and multiple staff logins for delegation.</p>
-      <div class="mc-list">
-        <div class="mc-item">Edit every day across all three versions</div>
-        <div class="mc-item">Approve and regenerate any content</div>
-        <div class="mc-item">Analytics — opens, reads, engagement</div>
-        <div class="mc-item">Anonymous flock questions surfaced</div>
-        <div class="mc-item">AI sermon series planner</div>
-        <div class="mc-item">Multiple staff logins for delegation</div>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="insight reveal" style="margin-top:3px">
-    <div class="insight-label">The Feature Every Pastor Needs</div>
-    <div class="insight-text">"Your congregation has questions they will never raise their hand to ask. The Sunday Thread surfaces them — anonymously, every week — so you can actually shepherd what your people are carrying."</div>
-    <div class="insight-ref">Names permanently stripped. You see their hearts — never who they are.</div>
-  </div>
-
-  <!-- STAGNANT STAT CALLOUT -->
-  <div style="background:var(--surface);border:1px solid var(--rule);padding:28px 24px;margin-top:3px;display:flex;gap:24px;align-items:flex-start" class="reveal">
-    <div style="font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:1;color:var(--white);flex-shrink:0">38%</div>
-    <div>
-      <div style="font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:8px">of practicing Christians say they feel spiritually stagnant. They are showing up on Sunday. They are sitting in the seats. The thread just never keeps going when they walk out the door.</div>
-      <div style="font-size:10px;color:var(--dim);letter-spacing:0.05em">Source: Barna Group — State of the Church</div>
-    </div>
   </div>
 </section>
 
 <div class="divider"></div>
 
-<!-- EVERY GENERATION -->
 <section class="pad" id="generations">
   <div class="reveal">
-    <span class="s-label">Every Member. Every Generation.</span>
-    <h2 class="s-title">THE THREAD<br>REACHES<br>EVERYONE.</h2>
-    <p class="s-sub">Generated once. Delivered in whatever format each person in your church can actually receive — from the teenager on their phone to the 80-year-old who prefers paper.</p>
+    <span class="s-label">Every Member. Every Format.</span>
+    <h2 class="s-title">YOUR SERMON,<br>TAUGHT DAILY.<br>BECAUSE SUNDAY<br>DOESN’T END<br>AT THE DOOR.</h2>
+    <p class="s-sub">Phone. Email. Text message. Printed and hand-delivered. Audio. Any language. Every person in your church receives the same word — the way they can actually receive it.</p>
   </div>
-
-  <div class="gen-stack reveal">
-    <div class="gen-card">
-      <div class="gen-head"><div class="gen-group">Teens + Young Adults</div><span class="gen-delivery">Phone App</span></div>
-      <div class="gen-text">Daily push notification. Installs to their home screen like a native app. No download required. All three versions always visible.</div>
-    </div>
-    <div class="gen-card">
-      <div class="gen-head"><div class="gen-group">Gen X — Adults 40–55</div><span class="gen-delivery">Phone or Email</span></div>
-      <div class="gen-text">Phone app or email delivery. Works like a daily devotional newsletter. No app required. Same content either way.</div>
-    </div>
-    <div class="gen-card">
-      <div class="gen-head"><div class="gen-group">Boomers — Adults 55–75</div><span class="gen-delivery">SMS Text</span></div>
-      <div class="gen-text">Plain text SMS. No app, no login, no smartphone required. The thread arrives as a simple text message every morning.</div>
-    </div>
-    <div class="gen-card">
-      <div class="gen-head"><div class="gen-group">Seniors — 75 and older</div><span class="gen-delivery">Printed</span></div>
-      <div class="gen-text">Auto-generated printed one-pager — beautiful, branded with your church's name. Staff prints weekly. Volunteers hand-deliver to homebound members.</div>
-    </div>
-    <div class="gen-card">
-      <div class="gen-head"><div class="gen-group">Multilingual Members</div><span class="gen-delivery">Any Language</span></div>
-      <div class="gen-text">Same content, auto-translated. Spanish, Haitian Creole, Portuguese, and more. Each member sets their language once during onboarding.</div>
-    </div>
-    <div class="gen-card">
-      <div class="gen-head"><div class="gen-group">Audio Learners</div><span class="gen-delivery">Audio</span></div>
-      <div class="gen-text">Every day's content available as audio — for commuters, the visually impaired, low-literacy members, or anyone who prefers to listen.</div>
-    </div>
+  <div class="insight reveal" style="margin-top:24px">
+    <div class="insight-label">One Sermon. Six Ways to Receive It.</div>
+    <div class="insight-text">The 75-year-old who doesn't own a smartphone. The college student who never checks email. The family whose first language isn't English. All of them. Same thread. Same week.</div>
+    <div class="insight-ref">Delivery preference set once at signup. Changed anytime.</div>
   </div>
 </section>
-
-<div class="divider"></div>
-
-<!-- PLANNING CENTER -->
-<section class="pad" style="background:var(--faint)" id="integrations">
-  <div class="pc-grid">
-    <div class="reveal">
-      <span class="s-label">Planning Center Integration</span>
-      <h2 style="font-family:'DM Serif Display',serif;font-size:clamp(22px,5.5vw,34px);line-height:1.25;margin-bottom:16px">Your church data.<br>Already in The Sunday Thread.<br>No double entry.</h2>
-      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:14px">Connects to Planning Center — the most widely used church management system. Every member profile already there. Members confirm in one tap. No new accounts. No entering your family manually.</p>
-      <p style="font-size:13px;color:var(--dim);line-height:1.7">Also works with Breeze, Elvanto, Church Community Builder, Realm, and ACS.</p>
-    </div>
-    <div class="reveal">
-      <div style="font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;margin-top:4px">Onboarding — Under 60 Seconds</div>
-      <div class="pc-steps">
-        <div class="pc-step"><div class="pc-num">1</div><div class="pc-text">Church connects Planning Center once. <strong>All member and family data pulls automatically.</strong></div></div>
-        <div class="pc-step"><div class="pc-num">2</div><div class="pc-text">Member gets a text: <strong>"Your church just launched The Sunday Thread. Tap to get started."</strong></div></div>
-        <div class="pc-step"><div class="pc-num">3</div><div class="pc-text">Shows: <strong>"Is this you? DeShawn Williams, Calvary City, family of 4?"</strong></div></div>
-        <div class="pc-step"><div class="pc-num">4</div><div class="pc-text"><strong>One tap confirm. Done.</strong> All three versions ready. Whole family in 60 seconds.</div></div>
-      </div>
-      <div class="pc-logos">Works with: <strong style="color:var(--white);font-weight:400">Planning Center · Breeze · Elvanto · Church Community Builder · Realm</strong></div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- TESTIMONIALS -->
-<section class="pad" id="testimonials">
-  <div class="reveal">
-    <span class="s-label">What Pastors Are Saying</span>
-    <h2 class="s-title">THE PASTOR<br>IN EVERY POCKET.</h2>
-  </div>
-
-  <div class="t-stack reveal">
-    <div class="testimonial">
-      <div class="t-quote">I've been in ministry for 22 years. I have never had a tool that actually equips parents to have the conversation I preached Sunday. The Sunday Thread changed that in the first week.</div>
-      <div class="t-name">Pastor David Chen</div>
-      <div class="t-role">Lead Pastor · Cornerstone City Church · 847 members</div>
-    </div>
-    <div class="testimonial">
-      <div class="t-quote">The anonymous questions feature alone is worth everything. I learned more about what my congregation was carrying in the first month than I had in a decade of ministry.</div>
-      <div class="t-name">Pastor Renee Williams</div>
-      <div class="t-role">Lead Pastor · New Hope Fellowship · 312 members</div>
-    </div>
-    <div class="testimonial">
-      <div class="t-quote">My 9-year-old asked me at dinner if she could be a witness at school this week. I almost fell out of my chair. That conversation happened because of The Sunday Thread.</div>
-      <div class="t-name">Marcus Thompson</div>
-      <div class="t-role">Church Member · Calvary City Church</div>
-    </div>
-  </div>
-</section>
-
 <div class="divider"></div>
 
 <!-- PRICING -->
 <section class="pad" id="pricing">
   <div class="reveal">
     <span class="s-label">Simple Pricing</span>
-    <h2 class="s-title">EVERYTHING.<br>FOR EVERYONE.<br>ONE PRICE.</h2>
-    <p class="s-sub">No feature tiers. No add-ons. No per-seat pricing. Every church gets everything. The price only changes based on congregation size.</p>
+    <p class="s-sub" style="margin-top:16px">No feature tiers. No add-ons. No per-seat pricing. Every church gets everything. The price only changes based on congregation size.</p>
   </div>
 
   <div class="pricing-intro reveal">
+    <div class="pi-label">Why It's Priced This Way</div>
+    <div class="pi-text">Most software charges you for features. We charge you for reach. Every tier includes everything The Sunday Thread has — no gates, no add-ons, no exceptions. The price reflects how many people we're serving together. That's it.</div>
+  </div>
+
+  <div class="pricing-intro reveal" style="margin-top:3px">
     <div class="pi-label">What Every Plan Includes</div>
-    <div class="pi-text">Adult, teen, and kids versions auto-generated from every sermon. Autopilot and Studio mode. Anonymous flock questions. Analytics. Planning Center sync. All delivery formats — phone, email, SMS, printed, audio. Multiple staff logins. Multi-language. AI sermon planner. All of it. Every tier. No exceptions.</div>
+    <div class="pi-text">Adult, Teen, and Kids versions auto-generated from every sermon. Autopilot and Studio mode. The Pastor's Study. Bible reader. Anonymous flock questions. Ask Deeper. The Shepherd's Thread. All delivery formats. Multi-language. Every tier. No exceptions.</div>
   </div>
 
   <div class="price-stack reveal">
 
     <div class="price-card">
-      <div class="pc-tier">Seed</div>
-      <div class="pc-size">1 — 500 members</div>
-      <div class="pc-price">$49</div>
+      <div class="pc-size" style="font-size:14px;color:var(--white);margin-bottom:4px">1 — 500 members</div>
+      <div class="pc-price">$99</div>
       <div class="pc-period">per month · everything included</div>
       <div class="pc-everything">
         <div class="pce-label">What you get</div>
@@ -1021,9 +1444,8 @@ footer {
     </div>
 
     <div class="price-card featured">
-      <div class="pc-tier">Grow</div>
-      <div class="pc-size">501 — 2,000 members</div>
-      <div class="pc-price">$99</div>
+      <div class="pc-size" style="font-size:14px;color:var(--white);margin-bottom:4px">501 — 2,000 members</div>
+      <div class="pc-price">$199</div>
       <div class="pc-period">per month · everything included</div>
       <div class="pc-everything">
         <div class="pce-label">What you get</div>
@@ -1033,13 +1455,12 @@ footer {
     </div>
 
     <div class="price-card">
-      <div class="pc-tier">Move</div>
-      <div class="pc-size">2,001 members and up</div>
-      <div class="pc-price">$199</div>
+      <div class="pc-size" style="font-size:14px;color:var(--white);margin-bottom:4px">2,001 members and up</div>
+      <div class="pc-price">$399</div>
       <div class="pc-period">per month · everything included</div>
       <div class="pc-everything">
         <div class="pce-label">What you get</div>
-        <div class="pce-text">Everything — plus dedicated onboarding support and a monthly strategy call for large churches managing multi-campus or multi-staff deployments.</div>
+        <div class="pce-text">Everything — plus dedicated onboarding support and a monthly strategy call for large multi-campus churches.</div>
       </div>
       <a href="#waitlist" class="pc-btn">Get Started Free</a>
     </div>
@@ -1047,52 +1468,51 @@ footer {
   </div>
 
   <p class="pricing-note reveal">
-    Save 2 months with annual billing &nbsp;·&nbsp; 30-day free trial &nbsp;·&nbsp; No credit card required<br>
-    <span style="color:var(--dim)">Free for the first 50 churches during beta. <a href="#waitlist">Join the waitlist to lock your rate.</a></span>
+    30-day free trial &nbsp;·&nbsp; No credit card required<br>
+    <span style="color:var(--dim)">Annual billing available — save 2 months. &nbsp;·&nbsp; <a href="#waitlist">Join the waitlist to lock your rate.</a></span><br>
+    <span style="color:var(--dim)">Billing is based on how many members actually sign up and use it. You see that number in your dashboard before you're ever charged.</span>
   </p>
-</section>
 
-<div class="divider"></div>
-
-<!-- THREE SUNDAYS -->
-<section class="pad" style="background:var(--faint)" id="launch">
-  <div class="reveal">
-    <span class="s-label">How to Launch It In Your Church</span>
-    <h2 class="s-title">THREE<br>SUNDAYS.</h2>
-    <p class="s-sub">Every church that has launched The Sunday Thread successfully followed the same three-Sunday pattern.</p>
-  </div>
-
-  <div class="adopt-stack reveal">
-    <div class="adopt-step">
-      <div class="as-num">01</div>
-      <h3 class="as-title">Vision Sunday</h3>
-      <div class="as-text">Pastor preaches Deuteronomy 6 — parents as the primary disciples of their children. At the close: "Starting next week, we're giving every family the tools to keep this thread going every single day."</div>
-      <div class="as-quote">"This isn't about an app. This is about your family being formed by the same Word all week long."</div>
+  <!-- INDIVIDUAL TIER -->
+  <div style="margin-top:3px;border:1px solid var(--rule);border-top:2px solid var(--dim);background:var(--surface);padding:28px 24px" class="reveal">
+    <div style="font-size:12px;letter-spacing:0.28em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Coming Soon</div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,6vw,36px);letter-spacing:0.03em;line-height:0.95;margin-bottom:10px">FOLLOWING A<br>CHURCH ONLINE?</div>
+    <div style="font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:18px">If your church isn't on The Sunday Thread yet — you don't have to wait. Upload Sunday's message yourself and get a full week of formation content delivered every morning.</div>
+    <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:18px">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:0.04em;color:var(--white)">$9.99</div>
+      <div style="font-size:13px;color:var(--muted)">per month · one upload · all week</div>
     </div>
-    <div class="adopt-step">
-      <div class="as-num">02</div>
-      <h3 class="as-title">Demo Sunday</h3>
-      <div class="as-text">Put The Sunday Thread on the screen. Show the three versions on a real phone. Have 2-3 people share what happened at their dinner table this week. Then: "Text THREAD to this number right now."</div>
-      <div class="as-quote">"We saw 73% of our congregation sign up in the first 10 minutes." — Pastor from beta church</div>
+    <div style="display:flex;flex-direction:column;gap:3px;margin-bottom:20px">
+      <div style="font-size:14px;color:var(--muted);padding:10px 14px;background:var(--faint);border:1px solid var(--rule)">Upload any publicly broadcast sermon</div>
+      <div style="font-size:14px;color:var(--muted);padding:10px 14px;background:var(--faint);border:1px solid var(--rule)">Adult formation content delivered Monday through Saturday</div>
+      <div style="font-size:14px;color:var(--muted);padding:10px 14px;background:var(--faint);border:1px solid var(--rule)">Your delivery preference — app, email, or SMS</div>
     </div>
-    <div class="adopt-step">
-      <div class="as-num">03</div>
-      <h3 class="as-title">Story Sunday</h3>
-      <div class="as-text">One person shares one real story. What happened at their dinner table. What their kid said. What changed. One genuine story does more than any announcement or feature list ever will.</div>
-      <div class="as-quote">"My 9-year-old asked me if she could be a witness at school. The Sunday Thread gave us that conversation."</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <form onsubmit="handleIndividualWaitlist(event)" style="display:flex;gap:3px">
+        <input type="email" id="individualEmail" placeholder="Your email address" required
+          style="flex:1;background:var(--black);border:none;border-bottom:2px solid var(--rule-str);color:var(--white);font-family:'DM Sans',sans-serif;font-size:14px;padding:12px 0;outline:none;transition:border-color 0.2s"
+          onfocus="this.style.borderBottomColor='var(--white)'" onblur="this.style.borderBottomColor='var(--rule-str)'">
+        <button type="submit"
+          style="background:none;border:1px solid var(--rule-mid);color:var(--muted);padding:12px 20px;cursor:pointer;font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:0.12em;transition:all 0.15s;flex-shrink:0"
+          onmouseover="this.style.borderColor='var(--rule-str)';this.style.color='var(--white)'"
+          onmouseout="this.style.borderColor='var(--rule-mid)';this.style.color='var(--muted)'"
+          id="individualBtn">Join Waitlist</button>
+      </form>
+      <div style="font-size:12px;color:var(--dim)" id="individualNote">Be the first to know when individual plans launch. No spam. No credit card.</div>
     </div>
   </div>
+
 </section>
 
 <div class="divider"></div>
 
 <!-- FINAL CTA -->
 <section class="final-cta" id="waitlist">
-  <span class="cta-label reveal">Early Access — Free During Beta</span>
+  <span class="cta-label reveal">Early Access</span>
 
-  <h2 class="cta-headline reveal">
+  <h2 class="cta-headline reveal" style="font-family:'DM Serif Display',serif;font-weight:400">
     Be among the first churches
-    <em>to keep the thread going</em>
+    <em style="font-style:italic;color:var(--muted)">to keep the thread going</em>
     after Sunday.
   </h2>
 
@@ -1103,24 +1523,349 @@ footer {
     <button class="cta-submit" type="submit">Get Early Access</button>
   </form>
 
-  <p class="cta-note reveal" id="ctaNote">For pastors and church leaders. Free during beta. No credit card required.</p>
+  <p class="cta-note reveal" id="ctaNote">For pastors and church leaders. No credit card required.</p>
 </section>
 
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">
     <div class="footer-logo-top">The Sunday Thread</div>
-    <div class="footer-logo-bottom">One sermon. All week. Every home.</div>
+    <div class="footer-logo-bottom">Your sermon, taught daily.</div>
   </div>
   <div class="footer-verse">"Until Christ is formed in you." — Galatians 4:19</div>
   <div class="footer-links">
     <a href="#" class="footer-link">Privacy</a>
     <a href="#" class="footer-link">Terms</a>
-    <a href="mailto:hello@thesundaythread.com" class="footer-link">Contact</a>
+    <a href="mailto:hello@thesundaythread.org" class="footer-link">Contact</a>
   </div>
 </footer>
 
 <script>
+function switchMockup(version, tab) {
+  ['adult','teen','kids'].forEach(v => {
+    const el = document.getElementById('mockup-' + v);
+    if (el) el.style.display = v === version ? 'block' : 'none';
+  });
+  document.querySelectorAll('.mp-tab').forEach(t => t.classList.remove('active'));
+  if (tab) tab.classList.add('active');
+}
+
+// ── FULL CONTENT DATA ──
+const DAYS = [
+  { short:'Mon', name:'Monday',    tag:'Anchor'  },
+  { short:'Tue', name:'Tuesday',   tag:'Study'   },
+  { short:'Wed', name:'Wednesday', tag:'Reflect' },
+  { short:'Thu', name:'Thursday',  tag:'Bridge'  },
+  { short:'Fri', name:'Friday',    tag:'Act'     },
+  { short:'Sat', name:'Saturday',  tag:'Prep' }
+];
+
+const CONTENT = {
+  adult: [
+    // MON
+    `<p>Paul doesn't say until you know more about Christ. Until you perform better for Christ. Until you finally get your act together for Christ. He says until Christ is <em>formed</em> in you — the Greek word is <em>morphoō</em> — the same word used for a child taking shape inside a mother.</p><p>You don't tell a child in the womb to try harder to grow. Growth is what life does when it stays connected to its source.</p><p>This is not a verse about behavior. It is not a verse about discipline. It is a verse about surrender. God is not standing over you with a checklist. He is doing something slow and deep and cellular in you — whether you feel it today or not.</p><p>You are not a project you are managing. You are a life He is growing. Stay connected. Let Him work.</p>`,
+    // TUE
+    `<p>Galatians 4:19 lands in the middle of one of the most emotionally raw passages Paul ever wrote. The Galatians had received the gospel — grace, freedom, the Spirit. Then false teachers arrived and told them it wasn't enough. Keep the law. Earn what you've already been given.</p><p>Paul calls it slavery. And then he breaks open — he calls them his children. He says the anguish he carries for them is like labor.</p><p>The word <em>morphoō</em> appears only once in the entire New Testament. Right here. It means the inward and real formation of the essential nature of a person. Not surface behavior. Not performance. The nature itself being transformed.</p><p>The question the passage asks is not <em>are you doing enough?</em> It is <em>are you surrendered to the One who is forming you?</em></p>`,
+    // WED
+    `<div class="mp-question">Where in your life are you substituting performance for formation — doing the right things but staying in control, rather than surrendering to what God is actually trying to grow in you?</div><p style="margin-top:12px">What would it look like to release that one area this week?</p>`,
+    // THU
+    `<p>Paul's anguish in Galatians 4:19 is not the anguish of a teacher whose student is failing. It is the anguish of someone who loves deeply and refuses to let go. He is in labor again — for people who are wandering. That kind of love doesn't give up when formation is slow.</p><p>Think about the people God has placed around you right now. Is there someone whose formation you have quietly given up on? Someone you've written off as too far, too resistant, too slow?</p><p>Paul's example is the invitation to stay. Not to fix. Not to manage. To love with the long patience of someone who genuinely believes God is still working — even when you cannot see it.</p><p><strong style="color:var(--white);font-weight:400">One person. This week. Don't give up on them.</strong></p>`,
+    // FRI
+    `<span class="mp-action-label">Today's action</span><p>Paul's whole argument is that the Galatians added things to Jesus — rules, rituals, performances — and those additions choked out what was genuinely growing. Formation requires space. It cannot happen in a life with no room for it.</p><p>Today's action is not about adding something. It is about removing one thing.</p><p>Identify one thing filling the space where formation could happen. The phone at 6am. The podcast filling every silence. Remove it from one slot today. Sit with Galatians 4:19 in that space and ask — <em>what is Christ trying to form in me that I keep crowding out?</em></p>`,
+    // SAT
+    `<p>Tomorrow you will walk into a room where God's Word will be preached again. Before you do — carry this question with you into the service:</p><div class="mp-question">Where this week did I feel the resistance of formation? The moment I wanted to retreat into performance instead of surrender.</div><p style="margin-top:12px">Bring that moment into the room tomorrow. Let Sunday's Word speak directly into it. You are not starting over. You are continuing something He began.</p>`
+  ],
+  teen: [
+    // MON
+    `<p>Here's something worth sitting with: Paul wrote this verse in anguish. He wasn't calmly teaching a class. He said he was in the pain of childbirth — <em>again</em> — for people he loved who had decided they needed to add more rules and performance on top of Jesus to make God happy.</p><p>He said stop. That's not how this works.</p><p>Formation is not about doing more. It's not about being better at looking like a Christian. It's about staying close enough to Jesus that He actually changes who you are from the inside — not who you pretend to be on the outside.</p><p>You are not being graded. You are being grown. Those are completely different things.</p>`,
+    // TUE
+    `<p>Paul had started churches in Galatia — people who had genuinely encountered Jesus. Then he left. While he was gone, teachers came and told them: what Paul taught is true, but it's not enough. You also have to follow all the religious laws. Earn it.</p><p>Paul's response is basically: are you kidding me? He is furious — not in a cold distant way. In the way someone is furious when they watch someone they love walk back into a cage they were just freed from.</p><p>Here's what that means for you: the enemy of real formation is not sin. It's religion. It's performing Christianity instead of being changed by it. Paul's whole letter is him saying — get back to what actually changes you. Get back to grace.</p>`,
+    // WED
+    `<div class="mp-question">Be honest — are you more focused on looking like a Christian to the people around you, or actually becoming one?</div><p style="margin-top:12px">What is the difference in your own life right now, today?</p>`,
+    // THU
+    `<p>Paul refused to write off people who were clearly going in the wrong direction. He didn't distance himself. He stayed — uncomfortable, anguished, fully present.</p><p>Who in your life are you most tempted to write off right now? A friend who keeps making the same choices. Someone who used to care about God and doesn't seem to anymore.</p><div class="mp-question">You don't have to fix them. You don't have to have the right words ready. You just have to stay close enough that when they're ready — you're still there.</div>`,
+    // FRI
+    `<span class="mp-action-label">Today's action</span><p>One thing today. Put your phone in another room for one hour before you go to sleep tonight.</p><p>Not because phones are evil. Because formation needs stillness and you almost never give yourself any. In that hour you can journal, pray, read, think, or just be quiet.</p><p>Notice what comes up when it gets quiet. That's usually where God has been trying to get a word in.</p>`,
+    // SAT
+    `<p>Before church tomorrow — read Galatians 4:19 one more time. Just the one verse. Thirty seconds.</p><div class="mp-question">What is God forming in me right now that I keep resisting?</div><p style="margin-top:12px">Walk in with that question. See if Sunday's message touches it. It might surprise you.</p>`
+  ],
+  kids: [
+    // MON
+    `<p>Paul wrote a letter to his friends and said something that sounds a little strange at first — <em>I am in pain for you, like a mom waiting for her baby to be born, until Christ is formed in you.</em></p><p>What does <em>formed</em> mean? Think about a seed. When you plant it in the ground you can't see anything happening for a long time. But something is happening. Slowly, quietly, something is growing into what it was always meant to be.</p><p>That's what God is doing in you. Every time you pray. Every time you read His words. Every time you choose to be kind when it's hard. He is forming something in you that is becoming more and more like Jesus.</p><p>You don't have to rush it. You just have to stay close.</p>`,
+    // TUE
+    `<p>Paul wrote this letter to churches in a place called Galatia a long time ago. Paul had visited and told them the good news about Jesus. They believed it and it changed everything.</p><p>But after Paul left, some other teachers said: that's good, but you also have to follow all these extra rules to make God really happy.</p><p>Paul said no. That is not right. You already have everything you need in Jesus.</p><p>And then he said something really beautiful — <em>I care about you so much that it feels like the pain a mom feels waiting for her baby to be born.</em> That's how much God cares about your growth. He is patiently, carefully forming you — like the most important thing He is working on. Because you are.</p>`,
+    // WED
+    `<div class="mp-question">What is one way you have noticed yourself growing closer to Jesus recently — even something really small?</div><div class="mp-kids-prompt"><div class="mp-kids-prompt-label">Try this today</div><div class="mp-kids-prompt-text">Find someone today and tell them what you noticed. It doesn't have to be a big thing. Just share it out loud.</div></div>`,
+    // THU
+    `<p>Paul refused to give up on his friends even when they were going the wrong direction. He kept loving them. He kept showing up for them.</p><div class="mp-kids-prompt"><div class="mp-kids-prompt-label">Question to ask together</div><div class="mp-kids-prompt-text">Is there someone at school or in your neighborhood who might feel like nobody is really paying attention to them right now? Who is it?</div></div><div class="mp-kids-prompt" style="margin-top:8px"><div class="mp-kids-prompt-label">Activity together</div><div class="mp-kids-prompt-text">Write that person's name down. Pray for them out loud right now — however it comes out. Then pick one small thing you can do this week to let them know they matter.</div></div>`,
+    // FRI
+    `<span class="mp-action-label">Tonight before bed</span><p>Find somewhere quiet. Close your eyes and take three slow breaths.</p><div class="mp-question">Then ask God out loud in your own words: What are you forming in me right now?</div><p style="margin-top:10px">You don't need to hear an answer tonight. The asking is the act. Just ask. He is listening.</p>`,
+    // SAT
+    `<p>Tomorrow morning before church — ask someone in your family this question:</p><div class="mp-question">What did you notice God doing in you this week?</div><p style="margin-top:10px">Share your answer too. Even if it feels small. Walk into Sunday already thinking about God together.</p>`
+  ]
+};
+
+let currentDay = 0;
+let currentVersion = 'adult';
+
+function renderMockup() {
+  const day = DAYS[currentDay];
+  const content = CONTENT[currentVersion][currentDay];
+
+  // Update top bar label
+  document.getElementById('mp-day-label').textContent =
+    day.short + ' · ' + day.tag.replace('The ','') + ' · Gal 4:19';
+
+  // Update day header
+  document.getElementById('mp-day-name').textContent = day.name;
+  document.getElementById('mp-day-tag').textContent = day.tag;
+
+  // Update body
+  document.getElementById('mp-body').innerHTML = content;
+
+  // Return to message — prominent on Monday, quiet on other days
+  const prominent = document.getElementById('mp-return-prominent');
+  const quiet = document.getElementById('mp-return-quiet');
+  if (currentDay === 0) {
+    prominent.style.display = 'block';
+    quiet.style.display = 'none';
+  } else {
+    prominent.style.display = 'none';
+    quiet.style.display = 'block';
+  }
+
+  // Scroll to top
+  document.getElementById('mp-scroll').scrollTop = 0;
+}
+
+function setDay(index, el) {
+  currentDay = index;
+  document.querySelectorAll('.mp-ds-day').forEach(d => d.classList.remove('active'));
+  el.classList.add('active');
+  renderMockup();
+}
+
+function setVersion(version, el) {
+  currentVersion = version;
+  document.querySelectorAll('.mp-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderMockup();
+}
+
+// Init
+renderMockup();
+
+// ── PASTOR MOCKUP ──────────────────────────────────────────────────────────
+
+const PMP_NOTES = [
+  { id:1, title:'morphoō — what formation actually means', folder:'galatians', pinned:true, type:'TEXT', date:'Today, 9:14 AM', body:'morphoō — appears once in the entire New Testament. Galatians 4:19.\n\nThe inward and real formation of the essential nature of a person. Not behavior. Not performance. The nature itself being transformed.\n\nGod is not standing over us with a checklist. He is doing something slow, cellular, and deep.', congregation:true, attachments:[] },
+  { id:2, title:'Voice memo — Tuesday morning thought', folder:'galatians', pinned:false, type:'VOICE', date:'Tuesday, 7:12 AM', body:'Transcript: Paul is in anguish like a woman in labor. He is not disappointed in the Galatians. He loves them too much to let them go back to performing. That anguish is what it costs to stay present to people who are slow to change.', congregation:false, attachments:[{type:'VOICE',title:'Recording — 1:43',sub:'Tap to play · Transcript above'}] },
+  { id:3, title:'Formation vs performance — the difference', folder:'galatians', pinned:false, type:'TEXT', date:'Monday, 7:22 AM', body:'Performance: doing the right things to manage the impression God and others have of you.\n\nFormation: surrendering to what God is actually growing in you.\n\nThe Galatians were not bad people. They were exhausted performers. Paul calls it slavery.', congregation:true, attachments:[] },
+  { id:4, title:'Sunday 2027 — Formation series', folder:'vision', pinned:false, type:'TEXT', date:'Nov 2', body:'Six week series through formation.\n\nWeek 1 — morphoō (Galatians 4:19)\nWeek 2 — conformed (Romans 8:29)\nWeek 3 — transformed (2 Corinthians 3:18)\nWeek 4 — renewed (Romans 12:2)', congregation:false, attachments:[] },
+  { id:5, title:'Gathering Place — next 18 months', folder:'vision', pinned:false, type:'TEXT', date:'Oct 28', body:'Not more programs — deeper roots.\n\nQuestion: what is one thing we could stop doing that would free us to go deeper with fewer people?', congregation:false, attachments:[] },
+  { id:6, title:'Easter 2026 — Saturday is the forgotten day', folder:'ideas', pinned:false, type:'TEXT', date:'Oct 14', body:'What if the whole Easter series was about the 72 hours before the resurrection from the perspective of the disciples?\n\nSaturday is the forgotten day. That might be the whole series.', congregation:false, attachments:[] },
+  { id:7, title:'NT Wright on formation', folder:'ideas', pinned:false, type:'LINK', date:'Oct 9', body:'NT Wright lecture — formation is not about effort, it is about dwelling in the right environment. The Spirit is that environment.', congregation:false, attachments:[{type:'LINK',title:'youtube.com/watch?...',sub:'NT Wright — Formation · 52 min'}] }
+];
+
+let pmpCurrentFolder = 'all';
+let pmpCurrentNoteId = null;
+let pmpIsRecording = false;
+let pmpRecTimer = null;
+let pmpRecSecs = 0;
+
+function pmpRenderNoteList(folder) {
+  const container = document.getElementById('pmp-note-list');
+  if (!container) return;
+  let list = !folder || folder === 'all' ? PMP_NOTES : PMP_NOTES.filter(n => n.folder === folder);
+  list = [...list.filter(n=>n.pinned), ...list.filter(n=>!n.pinned)];
+  container.innerHTML = '';
+  if (!list.length) {
+    container.innerHTML = '<div style="font-size:12px;color:var(--dim);padding:12px 0">No notes in this folder.</div>';
+    return;
+  }
+  list.forEach(note => {
+    const div = document.createElement('div');
+    div.className = 'pmp-note-row' + (note.pinned ? ' pinned' : '') + (note.id === pmpCurrentNoteId ? ' active' : '');
+    div.dataset.id = note.id;
+    div.onclick = () => pmpOpenNote(note.id);
+    div.innerHTML =
+      '<div style="display:flex;align-items:center;gap:4px;margin-bottom:3px">' +
+      (note.pinned ? '<span style="font-size:10px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase">Pinned</span>' : '') +
+      '<span style="font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--dim);border:1px solid var(--rule);padding:1px 4px">' + note.type + '</span>' +
+      '</div>' +
+      '<div style="font-size:13px;color:var(--white);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (note.title || 'Untitled') + '</div>' +
+      '<div style="font-size:12px;color:var(--dim);line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">' + note.body.replace(/\n/g,' ').substring(0,70) + '</div>' +
+      '<div style="font-size:11px;color:var(--dim);margin-top:4px">' + note.date + '</div>';
+    container.appendChild(div);
+  });
+}
+
+function pmpOpenNote(id) {
+  pmpCurrentNoteId = id;
+  const note = PMP_NOTES.find(n => n.id === id);
+  if (!note) return;
+  document.getElementById('pmp-study').style.display = 'none';
+  document.getElementById('pmp-note').style.display = 'block';
+  document.getElementById('pmp-note-title-edit').textContent = note.title;
+  document.getElementById('pmp-note-body-edit').value = note.body.replace(/\n/g,'\n');
+  const ta = document.getElementById('pmp-note-body-edit');
+  ta.style.height = 'auto';
+  ta.style.height = ta.scrollHeight + 'px';
+  document.getElementById('pmp-note-meta-edit').textContent = note.date + ' · ' + pmpFolderLabel(note.folder);
+  document.getElementById('pmp-note-chip').textContent = pmpFolderLabel(note.folder);
+  const pinBtn = document.getElementById('pmp-pin-btn');
+  pinBtn.textContent = note.pinned ? 'Unpin' : 'Pin';
+  pinBtn.style.color = note.pinned ? 'var(--gold)' : 'var(--dim)';
+  // Attachments
+  const attWrap = document.getElementById('pmp-note-attachments');
+  attWrap.innerHTML = '';
+  if (note.attachments && note.attachments.length) {
+    const lbl = document.createElement('div');
+    lbl.style.cssText = 'font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--dim);margin:8px 0 6px';
+    lbl.textContent = 'Attached';
+    attWrap.appendChild(lbl);
+    note.attachments.forEach(a => {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;align-items:center;background:var(--surface);border:1px solid var(--rule);margin-bottom:3px;cursor:pointer';
+      row.innerHTML = '<div style="font-family:Bebas Neue,sans-serif;font-size:11px;letter-spacing:0.1em;color:var(--muted);width:40px;flex-shrink:0;border-right:1px solid var(--rule);padding:8px 0;text-align:center">' + a.type + '</div><div style="flex:1;padding:7px 10px"><div style="font-size:12px;color:var(--white)">' + a.title + '</div><div style="font-size:11px;color:var(--dim);margin-top:2px">' + a.sub + '</div></div>';
+      row.onclick = () => pmpToast(a.type === 'VOICE' ? 'Playing voice memo...' : 'Opening link...');
+      attWrap.appendChild(row);
+    });
+  }
+  // Congregation hint
+  const hint = document.getElementById('pmp-cong-hint');
+  hint.style.display = note.congregation ? 'block' : 'none';
+  document.getElementById('pmp-scroll').scrollTop = 0;
+  pmpRenderNoteList(pmpCurrentFolder);
+}
+
+function pmpCloseNote() {
+  document.getElementById('pmp-note').style.display = 'none';
+  document.getElementById('pmp-study').style.display = 'block';
+  pmpCurrentNoteId = null;
+  document.getElementById('pmp-scroll').scrollTop = 0;
+}
+
+function pmpNewNote() {
+  const id = Date.now();
+  PMP_NOTES.unshift({ id, title:'', folder: pmpCurrentFolder === 'all' ? 'galatians' : pmpCurrentFolder, pinned:false, type:'TEXT', date:'Just now', body:'', congregation:false, attachments:[] });
+  pmpRenderNoteList(pmpCurrentFolder);
+  pmpOpenNote(id);
+  setTimeout(() => { const t = document.getElementById('pmp-note-title-edit'); if(t){t.focus();} }, 80);
+}
+
+function pmpTogglePin() {
+  const note = PMP_NOTES.find(n => n.id === pmpCurrentNoteId);
+  if (!note) return;
+  note.pinned = !note.pinned;
+  const btn = document.getElementById('pmp-pin-btn');
+  btn.textContent = note.pinned ? 'Unpin' : 'Pin';
+  btn.style.color = note.pinned ? 'var(--gold)' : 'var(--dim)';
+  pmpRenderNoteList(pmpCurrentFolder);
+  pmpToast(note.pinned ? 'Pinned to top' : 'Unpinned');
+}
+
+function pmpSelectFolder(id, el) {
+  pmpCurrentFolder = id;
+  document.querySelectorAll('.pmp-folder-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('pmp-folder-name').textContent = pmpFolderLabel(id);
+  pmpRenderNoteList(id);
+}
+
+function pmpFolderLabel(id) {
+  const m = { all:'All Notes', galatians:'Galatians Series', vision:'Church Vision', ideas:'Ideas', inbox:'Inbox' };
+  return m[id] || id;
+}
+
+function pmpSearchNotes(val) {
+  const q = val.toLowerCase().trim();
+  document.querySelectorAll('.pmp-note-row').forEach(row => {
+    const title = row.querySelector('div:nth-child(2)') ? row.querySelector('div:nth-child(2)').textContent.toLowerCase() : '';
+    const preview = row.querySelector('div:nth-child(3)') ? row.querySelector('div:nth-child(3)').textContent.toLowerCase() : '';
+    row.style.display = (!q || title.includes(q) || preview.includes(q)) ? '' : 'none';
+  });
+}
+
+function pmpSwitchCapture(tab, el) {
+  document.querySelectorAll('.pmp-cap-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  ['text','voice','link'].forEach(id => {
+    const p = document.getElementById('pmp-cap-' + id);
+    if (p) p.style.display = id === tab ? (id==='link'?'flex':'flex') : 'none';
+  });
+  // fix link display
+  const linkPanel = document.getElementById('pmp-cap-link');
+  if (linkPanel) linkPanel.style.display = tab === 'link' ? 'block' : 'none';
+}
+
+function pmpAddText() {
+  const input = document.getElementById('pmp-cap-text-in');
+  const val = input.value.trim();
+  if (!val || !pmpCurrentNoteId) return;
+  const note = PMP_NOTES.find(n => n.id === pmpCurrentNoteId);
+  if (note) {
+    note.body += (note.body ? '\n\n' : '') + val;
+    const ta = document.getElementById('pmp-note-body-edit');
+    ta.value = note.body;
+    ta.style.height = 'auto';
+    ta.style.height = ta.scrollHeight + 'px';
+  }
+  input.value = '';
+  input.style.height = '';
+  pmpToast('Added to note');
+}
+
+function pmpAddLink() {
+  const input = document.getElementById('pmp-link-in');
+  const val = input.value.trim();
+  if (!val || !pmpCurrentNoteId) return;
+  const note = PMP_NOTES.find(n => n.id === pmpCurrentNoteId);
+  if (note) {
+    note.attachments = note.attachments || [];
+    note.attachments.push({ type:'LINK', title:val.replace('https://','').substring(0,40), sub:'Fetching title...' });
+    pmpOpenNote(pmpCurrentNoteId);
+  }
+  input.value = '';
+  pmpToast('Link added');
+}
+
+function pmpToggleRecord() {
+  const btn = document.getElementById('pmp-rec-btn');
+  const status = document.getElementById('pmp-rec-status');
+  const wave = document.getElementById('pmp-rec-wave');
+  if (!pmpIsRecording) {
+    pmpIsRecording = true; pmpRecSecs = 0;
+    btn.textContent = 'Stop'; btn.style.background = 'var(--green)';
+    wave.style.opacity = '1';
+    status.innerHTML = '<strong style="color:var(--white)">Recording...</strong>';
+    pmpRecTimer = setInterval(() => {
+      pmpRecSecs++;
+      const m = Math.floor(pmpRecSecs/60), s = pmpRecSecs % 60;
+      status.innerHTML = '<strong style="color:var(--white)">' + m + ':' + String(s).padStart(2,'0') + '</strong> — Recording';
+    }, 1000);
+  } else {
+    pmpIsRecording = false; clearInterval(pmpRecTimer);
+    btn.textContent = 'Record'; btn.style.background = 'var(--white)';
+    wave.style.opacity = '0';
+    status.textContent = 'Tap to record. Saves as transcript + audio.';
+    const dur = Math.floor(pmpRecSecs/60) + ':' + String(pmpRecSecs%60).padStart(2,'0');
+    const note = PMP_NOTES.find(n => n.id === pmpCurrentNoteId);
+    if (note) {
+      note.body += (note.body?'\n\n':'') + '[Voice memo — ' + dur + ' — transcript processing]';
+      note.attachments = note.attachments || [];
+      note.attachments.push({ type:'VOICE', title:'Recording — ' + dur, sub:'Tap to play · Transcript above' });
+      note.type = 'VOICE';
+      pmpOpenNote(pmpCurrentNoteId);
+    }
+    pmpToast('Voice memo saved — transcript generating');
+  }
+}
+
+// Init notes
+pmpRenderNoteList('all');
+
+
 window.addEventListener('scroll', () => {
   document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
 }, { passive:true });
@@ -1148,6 +1893,21 @@ function handleSubmit(e) {
   }
 }
 
+function handleIndividualWaitlist(e) {
+  e.preventDefault();
+  const input = document.getElementById('individualEmail');
+  const btn = document.getElementById('individualBtn');
+  const note = document.getElementById('individualNote');
+  if (input.value.includes('@')) {
+    input.value = '';
+    input.placeholder = "You're on the list.";
+    btn.textContent = 'Joined';
+    btn.style.color = 'var(--white)';
+    btn.style.borderColor = 'var(--rule-str)';
+    note.textContent = "We'll reach out when individual plans launch. You'll be first.";
+  }
+}
+
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', e => {
     const id = a.getAttribute('href');
@@ -1156,6 +1916,248 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     if (t) { e.preventDefault(); t.scrollIntoView({ behavior:'smooth', block:'start' }); }
   });
 });
+
+// ── PASTOR TAB SWITCHING ─────────────────────────────────────────────────────
+function setPastorTab(tab, el) {
+  // Hide all panels
+  ['study','note','week','questions','shepherd'].forEach(id => {
+    const p = document.getElementById('pmp-' + id);
+    if (p) p.style.display = 'none';
+  });
+  // Update active tab
+  document.querySelectorAll('#pastor-mockup .mp-tab').forEach(t => t.classList.remove('active'));
+  if (el) el.classList.add('active');
+  // Update bar label
+  const labels = {
+    study: 'The Study · Notes',
+    week:  'This Week · Gal 4:19',
+    questions: 'Flock Questions · 9',
+    shepherd: "The Shepherd's Thread"
+  };
+  const barLabel = document.getElementById('pmp-bar-label');
+  if (barLabel) barLabel.textContent = labels[tab] || 'Pastor Dashboard';
+  // Render dynamic content
+  if (tab === 'week') renderPmpWeek();
+  if (tab === 'questions') renderPmpQuestions();
+  // Show the panel
+  const panel = document.getElementById('pmp-' + tab);
+  if (panel) panel.style.display = 'block';
+  // Reset scroll
+  const scroll = document.getElementById('pmp-scroll');
+  if (scroll) scroll.scrollTop = 0;
+}
+
+// ── SHEPHERD TAB SWITCHING ───────────────────────────────────────────────────
+function pmpShepherdTab(tab) {
+  const satTab = document.getElementById('pmp-shep-sat-tab');
+  const sunTab = document.getElementById('pmp-shep-sun-tab');
+  const satContent = document.getElementById('pmp-shep-sat-content');
+  const sunContent = document.getElementById('pmp-shep-sun-content');
+  if (!satTab || !sunTab || !satContent || !sunContent) return;
+  if (tab === 'sat') {
+    satTab.style.borderBottomColor = 'var(--white)';
+    satTab.style.background = 'var(--faint)';
+    satTab.querySelector('div').style.color = 'var(--white)';
+    sunTab.style.borderBottomColor = 'transparent';
+    sunTab.style.background = 'transparent';
+    sunTab.querySelector('div').style.color = 'var(--dim)';
+    satContent.style.display = 'block';
+    sunContent.style.display = 'none';
+  } else {
+    sunTab.style.borderBottomColor = 'var(--white)';
+    sunTab.style.background = 'var(--faint)';
+    sunTab.querySelector('div').style.color = 'var(--white)';
+    satTab.style.borderBottomColor = 'transparent';
+    satTab.style.background = 'transparent';
+    satTab.querySelector('div').style.color = 'var(--dim)';
+    satContent.style.display = 'none';
+    sunContent.style.display = 'block';
+  }
+}
+
+// ── PASTOR TOAST ─────────────────────────────────────────────────────────────
+let pmpToastTimer;
+function pmpToast(msg) {
+  let el = document.getElementById('pmp-toast-el');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'pmp-toast-el';
+    el.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(8px);background:var(--white);color:var(--black);font-size:12px;letter-spacing:0.08em;padding:9px 18px;opacity:0;transition:all 0.2s;pointer-events:none;z-index:9999;white-space:nowrap;max-width:90vw;text-align:center;';
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.style.opacity = '1';
+  el.style.transform = 'translateX(-50%) translateY(0)';
+  clearTimeout(pmpToastTimer);
+  pmpToastTimer = setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateX(-50%) translateY(8px)';
+  }, 2200);
+}
+
+// ── WEEK RENDER ───────────────────────────────────────────────────────────────
+function renderPmpWeek() {
+  const rows = document.getElementById('pmp-week-rows');
+  if (!rows || rows.children.length > 0) return;
+  const days = [
+    { day:'MON', tag:'Anchor', preview:'You are not being managed by God. You are being formed by Him.' },
+    { day:'TUE', tag:'Study', preview:'morphoo — the inward and real formation of the essential nature.' },
+    { day:'WED', tag:'Reflect', preview:'Where are you substituting performance for formation?' },
+    { day:'THU', tag:'Family', preview:'Is there someone whose formation you have quietly given up on?' },
+    { day:'FRI', tag:'Act', preview:'Remove one thing. Give God the space He needs.' },
+    { day:'SAT', tag:'Prep', preview:'Walk in tomorrow asking: Where did I feel the resistance of formation?' }
+  ];
+  days.forEach(function(d) {
+    var row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:flex-start;justify-content:space-between;padding:10px 12px;background:var(--faint);border:1px solid var(--rule);border-left:2px solid var(--dim);margin-bottom:3px;cursor:pointer;gap:10px';
+    row.onclick = function() { pmpToast(d.day + ' — tap to edit or approve'); };
+    var left = document.createElement('div');
+    left.style.cssText = 'flex:1;min-width:0';
+    var topRow = document.createElement('div');
+    topRow.style.cssText = 'display:flex;align-items:center;gap:6px;margin-bottom:3px';
+    var dayLabel = document.createElement('span');
+    dayLabel.style.cssText = 'font-family:Bebas Neue,sans-serif;font-size:13px;color:var(--white);letter-spacing:0.08em';
+    dayLabel.textContent = d.day;
+    var tagLabel = document.createElement('span');
+    tagLabel.style.cssText = 'font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--dim);border:1px solid var(--rule);padding:1px 5px';
+    tagLabel.textContent = d.tag;
+    topRow.appendChild(dayLabel);
+    topRow.appendChild(tagLabel);
+    var preview = document.createElement('div');
+    preview.style.cssText = 'font-size:12px;color:var(--dim);line-height:1.4;overflow:hidden;white-space:nowrap;text-overflow:ellipsis';
+    preview.textContent = d.preview;
+    left.appendChild(topRow);
+    left.appendChild(preview);
+    var badge = document.createElement('div');
+    badge.style.cssText = 'font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--green);border:1px solid rgba(90,173,126,0.3);padding:2px 7px;flex-shrink:0;margin-top:2px';
+    badge.textContent = 'Ready';
+    row.appendChild(left);
+    row.appendChild(badge);
+    rows.appendChild(row);
+  });
+}
+
+// ── QUESTIONS RENDER ──────────────────────────────────────────────────────────
+function renderPmpQuestions() {
+  var list = document.getElementById('pmp-q-list');
+  if (!list || list.children.length > 0) return;
+  var questions = [
+    { anon:'Anonymous · Monday · Galatians 4:19', text:'How do I know if what I am feeling is genuine formation or just discipline? I cannot tell the difference.', tags:['Formation','Surrender','Growth'], count:'9 members asked a version of this' },
+    { anon:'Anonymous · Wednesday · Reflect', text:'Paul says he is in anguish like a woman in labor. What does that kind of love look like practically?', tags:['Love','Community','Formation'], count:'5 members asked similar' },
+    { anon:'Anonymous · Friday · Action', text:'I removed my phone Friday morning and sat with Galatians 4:19 for twenty minutes. I cried. I have not done that in years.', tags:['Surrender','Formation','Prayer'], count:'Someone made space and God met them there' }
+  ];
+  questions.forEach(function(q) {
+    var card = document.createElement('div');
+    card.style.cssText = 'padding:12px 0;border-bottom:1px solid var(--rule)';
+    // Anonymous line
+    var anonRow = document.createElement('div');
+    anonRow.style.cssText = 'display:flex;align-items:center;gap:5px;margin-bottom:6px';
+    var dot = document.createElement('div');
+    dot.style.cssText = 'width:5px;height:5px;border-radius:50%;background:var(--white);flex-shrink:0';
+    var anonLabel = document.createElement('div');
+    anonLabel.style.cssText = 'font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)';
+    anonLabel.textContent = q.anon;
+    anonRow.appendChild(dot);
+    anonRow.appendChild(anonLabel);
+    // Question text
+    var qText = document.createElement('div');
+    qText.style.cssText = 'font-family:DM Serif Display,serif;font-style:italic;font-size:13px;color:var(--white);line-height:1.65;margin-bottom:8px';
+    qText.textContent = q.text;
+    // Tags
+    var tagsRow = document.createElement('div');
+    tagsRow.style.cssText = 'display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px';
+    q.tags.forEach(function(t) {
+      var tag = document.createElement('span');
+      tag.style.cssText = 'font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--dim);border:1px solid var(--rule);padding:2px 6px';
+      tag.textContent = t;
+      tagsRow.appendChild(tag);
+    });
+    // Count
+    var countEl = document.createElement('div');
+    countEl.style.cssText = 'font-size:11px;color:var(--dim);margin-bottom:8px';
+    countEl.textContent = q.count;
+    // Action buttons
+    var btns = document.createElement('div');
+    btns.style.cssText = 'display:flex;gap:4px';
+    var btn1 = document.createElement('div');
+    btn1.style.cssText = 'flex:1;padding:7px;background:var(--surface);border:1px solid var(--rule);font-family:Bebas Neue,sans-serif;font-size:12px;letter-spacing:0.08em;color:var(--muted);text-align:center;cursor:pointer';
+    btn1.textContent = 'Flag for Sermon';
+    btn1.onclick = function() { pmpToast('Flagged for sermon'); };
+    var btn2 = document.createElement('div');
+    btn2.style.cssText = 'flex:1;padding:7px;background:var(--surface);border:1px solid var(--rule);font-family:Bebas Neue,sans-serif;font-size:12px;letter-spacing:0.08em;color:var(--muted);text-align:center;cursor:pointer';
+    btn2.textContent = 'Address in Content';
+    btn2.onclick = function() { pmpToast('Addressed in content'); };
+    btns.appendChild(btn1);
+    btns.appendChild(btn2);
+    card.appendChild(anonRow);
+    card.appendChild(qText);
+    card.appendChild(tagsRow);
+    card.appendChild(countEl);
+    card.appendChild(btns);
+    list.appendChild(card);
+  });
+}
+
+
+// ── FLOATING CTA BAR ─────────────────────────────────────────────────────────
+(function() {
+  var bar = null;
+  var closed = false;
+  var shown = false;
+
+  function init() {
+    bar = document.getElementById('floatBar');
+    if (!bar) return;
+
+    window.addEventListener('scroll', onScroll, { passive:true });
+  }
+
+  function onScroll() {
+    if (closed || !bar) return;
+    var scrollY = window.scrollY;
+    var heroH = document.querySelector('.hero') ? document.querySelector('.hero').offsetHeight : 400;
+    // Show after scrolling past hero
+    if (scrollY > heroH && !shown) {
+      shown = true;
+      bar.classList.add('show');
+    } else if (scrollY <= heroH && shown) {
+      shown = false;
+      bar.classList.remove('show');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+
+function floatDemo() {
+  var demo = document.getElementById('member-demo') || document.querySelector('.mockup-section');
+  if (demo) demo.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function floatAccess() {
+  var waitlist = document.getElementById('waitlist');
+  if (waitlist) waitlist.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function floatClose() {
+  var bar = document.getElementById('floatBar');
+  if (bar) { bar.classList.remove('show'); bar.classList.add('hide'); }
+}
+
 </script>
+
+<!-- FLOATING CTA BAR -->
+<div class="float-bar" id="floatBar">
+  <div class="fb-left">
+    <div class="fb-title">The Sunday Thread</div>
+    <div class="fb-sub">Free to try · No credit card</div>
+  </div>
+  <div class="fb-actions">
+    <a href="sunday-thread-product.html" class="fb-demo" style="text-decoration:none;display:inline-flex;align-items:center">See It →</a>
+    <button class="fb-cta" onclick="floatAccess()">Get Access</button>
+  </div>
+  <button class="fb-close" onclick="floatClose()">×</button>
+</div>
+
 </body>
 </html>
