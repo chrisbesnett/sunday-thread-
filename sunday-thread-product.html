@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>The Full Picture — The Sunday Thread</title>
+<meta name="description" content="The discipleship tool pastors have been dreaming of since the day they were called. Your sermon, taught daily — because Sunday doesn't end at the door.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital,wght@0,400;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-text-size-adjust:100%;}
+:root{
+  --black:#0a0a0a;--white:#f5f2ed;
+  --rule:rgba(245,242,237,0.08);--rule-mid:rgba(245,242,237,0.14);--rule-str:rgba(245,242,237,0.22);
+  --muted:#a89f93;--dim:#8a847a;--faint:#111110;--surface:#131210;--gold:#c9a84c;
+}
+html{font-size:16px;scroll-behavior:smooth;overflow-x:hidden;}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5;}
+section,nav,footer,.divider{width:100%;max-width:100vw;overflow:hidden;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;transition:all 0.3s;}
+nav.scrolled{background:rgba(10,10,10,0.96);border-bottom:1px solid var(--rule);padding:14px 24px;backdrop-filter:blur(10px);}
+.nav-logo{display:flex;flex-direction:column;gap:1px;text-decoration:none;}
+.nav-logo-top{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:0.22em;color:var(--white);line-height:1;}
+.nav-logo-bottom{font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:var(--muted);line-height:1;}
+.nav-back{font-size:13px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+.nav-back:hover{color:var(--white);}
+.nav-cta{font-size:13px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--black);background:var(--white);padding:11px 22px;text-decoration:none;transition:opacity 0.2s;white-space:nowrap;display:none;}
+.nav-cta:hover{opacity:0.85;}
+
+/* LAYOUT */
+.pad{padding:88px 24px;}
+.max{max-width:680px;margin:0 auto;}
+.divider{height:1px;background:var(--rule);margin:0 24px;}
+
+/* TYPE */
+.kicker{font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:20px;}
+.kicker.gold{color:var(--gold);}
+.chapter{font-family:'Bebas Neue',sans-serif;font-size:clamp(46px,13vw,84px);line-height:0.9;letter-spacing:0.02em;color:var(--white);margin-bottom:32px;}
+.chapter span{color:var(--muted);}
+.lead{font-family:'DM Serif Display',serif;font-style:italic;font-size:clamp(20px,4.5vw,27px);color:var(--white);line-height:1.5;margin-bottom:28px;}
+.lead.muted{color:var(--muted);}
+.p{font-size:18px;color:var(--muted);line-height:1.85;margin-bottom:20px;}
+.p:last-child{margin-bottom:0;}
+.p strong{color:var(--white);font-weight:400;}
+.p em{font-style:italic;color:var(--white);}
+
+/* VERSE */
+.verse{border-left:2px solid var(--white);padding:20px 26px;margin:36px 0;background:rgba(245,242,237,0.02);}
+.verse-text{font-family:'DM Serif Display',serif;font-style:italic;font-size:clamp(17px,4vw,21px);color:var(--white);line-height:1.6;margin-bottom:10px;}
+.verse-ref{font-size:13px;color:var(--dim);letter-spacing:0.08em;}
+
+/* PULLQUOTE */
+.pull{font-family:'DM Serif Display',serif;font-size:clamp(24px,6vw,40px);line-height:1.25;color:var(--white);margin:8px 0;}
+.pull span{color:var(--muted);}
+
+/* CARDS */
+.stack{display:flex;flex-direction:column;gap:3px;margin-top:36px;}
+.card{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--white);padding:30px 26px;}
+.card.dim{border-left-color:var(--dim);}
+.card.gold{border-left-color:var(--gold);}
+.card-label{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.06em;color:var(--white);margin-bottom:6px;}
+.card-tag{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--dim);margin-bottom:16px;}
+.card-body{font-size:17px;color:var(--muted);line-height:1.8;}
+.card-body strong{color:var(--white);font-weight:400;}
+.card-body em{font-style:italic;color:var(--white);}
+
+/* DAYS */
+.days{display:flex;flex-direction:column;gap:3px;margin-top:36px;}
+.day{background:var(--surface);border:1px solid var(--rule);padding:26px;display:grid;grid-template-columns:88px 1fr;gap:22px;align-items:start;}
+.day-l{display:flex;flex-direction:column;gap:5px;}
+.day-name{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:0.04em;color:var(--white);line-height:1;}
+.day-tag{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--dim);}
+.day-body{font-size:17px;color:var(--muted);line-height:1.8;}
+.day-body strong{color:var(--white);font-weight:400;}
+
+/* PRICING */
+.prices{display:flex;flex-direction:column;gap:3px;margin-top:36px;}
+.price{background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--dim);padding:34px 26px;}
+.price.feat{border-top-color:var(--white);}
+.price-size{font-size:14px;color:var(--muted);margin-bottom:10px;}
+.price-num{font-family:'Bebas Neue',sans-serif;font-size:68px;line-height:1;color:var(--white);letter-spacing:0.02em;}
+.price-per{font-size:13px;color:var(--dim);margin-top:4px;margin-bottom:22px;}
+.price-body{font-size:16px;color:var(--muted);line-height:1.8;}
+.price-cta{display:block;margin-top:26px;text-align:center;background:var(--white);color:var(--black);font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:0.1em;padding:15px 24px;text-decoration:none;transition:opacity 0.2s;}
+.price-cta:hover{opacity:0.85;}
+.price-note{font-size:15px;color:var(--dim);line-height:1.75;margin-top:24px;text-align:center;}
+
+/* FINAL */
+.final{padding:110px 24px;text-align:center;background:var(--faint);position:relative;overflow:hidden;}
+.final::before{content:'UNTIL CHRIST IS FORMED';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,11vw,110px);color:rgba(245,242,237,0.02);white-space:nowrap;pointer-events:none;}
+.final-h{font-family:'DM Serif Display',serif;font-style:italic;font-size:clamp(26px,6vw,42px);color:var(--white);line-height:1.3;margin-bottom:14px;position:relative;z-index:1;}
+.final-sub{font-size:17px;color:var(--muted);margin-bottom:44px;position:relative;z-index:1;}
+.final-btn{display:inline-block;background:var(--white);color:var(--black);font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.12em;padding:17px 46px;text-decoration:none;transition:opacity 0.2s;position:relative;z-index:1;}
+.final-btn:hover{opacity:0.85;}
+.final-verse{font-size:15px;color:var(--dim);margin-top:36px;font-style:italic;position:relative;z-index:1;}
+
+/* FOOTER */
+footer{padding:44px 24px;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center;}
+.f-top{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:0.22em;color:var(--white);}
+.f-bottom{font-size:11px;letter-spacing:0.26em;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+.f-links{display:flex;gap:26px;}
+.f-link{font-size:13px;color:var(--dim);text-decoration:none;letter-spacing:0.08em;}
+.f-link:hover{color:var(--muted);}
+
+/* DESKTOP */
+@media(min-width:768px){
+  nav{padding:24px 56px;}
+  nav.scrolled{padding:16px 56px;}
+  .nav-cta{display:block;}
+  .pad{padding:120px 56px;}
+  .divider{margin:0 56px;}
+  .max{max-width:760px;}
+  .days{display:grid;grid-template-columns:1fr 1fr;}
+  .prices{display:grid;grid-template-columns:repeat(3,1fr);}
+  footer{flex-direction:row;justify-content:space-between;padding:44px 56px;text-align:left;}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-top">The Sunday Thread</div>
+    <div class="nav-logo-bottom">Your sermon, taught daily.</div>
+  </a>
+  <a href="index.html" class="nav-back">&#8592; Back to home</a>
+  <a href="index.html#waitlist" class="nav-cta">Get Early Access</a>
+</nav>
+
+<!-- 1 — THE ACHE -->
+<section class="pad" style="padding-top:150px">
+  <div class="max">
+    <span class="kicker reveal">For the pastor who stopped believing this was possible</span>
+    <h1 class="chapter reveal">You Preached<br>Your Heart Out.<br><span>Then Came<br>Tuesday.</span></h1>
+    <div class="reveal">
+      <p class="lead">You know the feeling. Sunday was good. Maybe it was the best you've preached in months. People came up after. Someone cried. Someone said it was exactly what they needed.</p>
+      <p class="p">And then you woke up Tuesday and you already knew. Most of them couldn't tell you the main point by now. Not because they didn't care — because life swallowed it whole. The kids. The job. The diagnosis. The argument in the car on the way home. By Wednesday the sermon you bled over is gone, and you're already staring down a blank page for next week.</p>
+      <p class="p">You didn't get into ministry to perform once a week into a void. You got into it to <em>form people</em> — to watch Christ take shape in someone slowly, week over week, until they're not the same person they were a year ago. But the tools never matched the calling. You had one hour on Sunday and a whole week you couldn't reach.</p>
+      <p class="p"><strong>So somewhere along the way, you made peace with it.</strong> You told yourself this is just how it is. The sermon ends at the door. That's the job.</p>
+      <p class="lead">It doesn't have to be the job anymore.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 2 — DEUTERONOMY 6, THE WHOLE PRODUCT -->
+<section class="pad">
+  <div class="max">
+    <span class="kicker reveal">What this actually is</span>
+    <h2 class="chapter reveal">The Bridge<br>Between Sunday<br><span>And Every<br>Day After.</span></h2>
+    <div class="reveal">
+      <p class="lead muted">Three thousand years ago, God already told us what formation looks like when it's working. He was specific.</p>
+    </div>
+    <div class="verse reveal">
+      <div class="verse-text">"These commandments that I give you today are to be on your hearts. Impress them on your children. Talk about them when you sit at home and when you walk along the road, when you lie down and when you get up."</div>
+      <div class="verse-ref">Deuteronomy 6:6–7</div>
+    </div>
+    <div class="reveal">
+      <p class="p">Read it again slowly. <strong>When you sit. When you walk. When you lie down. When you rise.</strong> That's not Sunday. That's Monday morning and Thursday night and the drive to work and the moment before sleep. God's design for how His Word forms a person was never a weekly event. It was a daily thread woven through an entire life.</p>
+      <p class="p">The church has always been brilliant at the sitting-in-the-house part. The gathering. The sermon. The Sunday. What it has never had — not once, not in any generation — is a way to carry that same Word into the walking, the lying down, the rising. Into the ordinary hours where formation actually happens.</p>
+      <p class="p">That gap, between the Sunday you pour everything into and the week you can't reach, is the exact space The Sunday Thread was built to fill. <strong>You preach it once. It gets taught every day after — to every person who heard you — until Sunday comes back around.</strong></p>
+    </div>
+    <div class="reveal" style="margin-top:8px">
+      <div class="pull">This is the tool you've been describing to your spouse for years <span>without knowing it had a name.</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 3 — THE TAGLINE -->
+<section class="pad" style="background:var(--faint)">
+  <div class="max">
+    <span class="kicker reveal">Why we say it the way we say it</span>
+    <h2 class="chapter reveal">Your Sermon,<br>Taught Daily.<br><span>Because Sunday<br>Doesn't End<br>At The Door.</span></h2>
+    <div class="reveal">
+      <p class="p">Every word in that line is deliberate.</p>
+      <p class="p"><strong>Your sermon</strong> — not generic content, not someone else's devotional. The message <em>you</em> prayed over and preached. It belongs to your church the way the building does. Yours.</p>
+      <p class="p"><strong>Taught daily</strong> — not "summarized," not "repeated." Taught. The teaching continues through the week in your voice, going deeper, reaching further than one hour on Sunday ever could. The thread of instruction doesn't break on Monday.</p>
+      <p class="p"><strong>Because Sunday doesn't end at the door</strong> — this is the conviction underneath all of it. The moment your people walk out, the most important thing that happened to them that week starts evaporating. It shouldn't. It doesn't have to. The Word should walk out the door with them and keep speaking all week long.</p>
+      <p class="lead">That's not a marketing slogan. It's the whole reason this exists.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 4 — THE AI OBJECTION (CENTER OF GRAVITY) -->
+<section class="pad">
+  <div class="max">
+    <span class="kicker gold reveal">Let's talk about the thing you're already thinking</span>
+    <h2 class="chapter reveal">"AI Is Not<br>Going To Write<br><span>My Sermon's<br>Discipleship."</span></h2>
+    <div class="reveal">
+      <p class="lead">Good. It shouldn't. And if you weren't wrestling with that, we'd be worried.</p>
+      <p class="p">You should be protective. The words that go out to your flock in the name of the message you preached carry weight. They shape what people believe about God. A careless tool here doesn't just underperform — it can do real harm. The pastor who hesitates at AI generating spiritual content is not behind the times. <strong>He's being faithful.</strong> So let's not breeze past this. Let's sit in it, because it's the most important thing on this page.</p>
+    </div>
+
+    <div class="reveal" style="margin-top:8px">
+      <div class="pull">Here is the line we will not cross: <span>the tool never replaces your voice, your authority, or the Word of God. It serves them.</span></div>
+    </div>
+
+    <div class="stack reveal">
+      <div class="card gold">
+        <div class="card-label">It does not invent theology</div>
+        <div class="card-body">The Sunday Thread does not generate content from its own opinions about God. It works <strong>only from your sermon and the scripture you preached.</strong> It is an extension of what you already said — never an addition to it. If you didn't preach it, it doesn't appear. The tool has no theological agenda of its own, and it is built so it cannot develop one.</div>
+      </div>
+      <div class="card gold">
+        <div class="card-label">Scripture outranks everything — including the tool</div>
+        <div class="card-body">The Bible is the final authority. Your sermon is the lens through which this week's content is shaped. The tool's own output is the lowest authority in the room — it is the servant, not the source. If carrying your message faithfully would ever require drifting from the plain teaching of Scripture, the content stays on what the text actually says and goes no further. <strong>It is built to be your most loyal associate — faithful to your voice, and unwilling to put a false word in your mouth.</strong></div>
+      </div>
+      <div class="card gold">
+        <div class="card-label">Nothing reaches your people without passing through you</div>
+        <div class="card-body">You see it first. Every week. Read a preview by text and approve with one reply, or open the dashboard and edit every word across every version. The content is <strong>drafted by the tool and authorized by the pastor</strong> — always in that order, never reversed. If a single line doesn't sound like you or doesn't sit right, you change it or regenerate it before anyone sees it. The tool proposes. You decide. Every time.</div>
+      </div>
+      <div class="card gold">
+        <div class="card-label">It is held to a floor it cannot fall below</div>
+        <div class="card-body">The engine is governed by an unchangeable set of theological commitments. The gospel must be present — not behavior-management, not "be your best self" dressed in a verse. Grace and truth must both be at full strength, the way Jesus held them. It stays inside your tradition's doctrinal lane. It never manufactures false certainty, never claims new revelation, never manipulates for money or guilt. <strong>These are not settings. They are the floor the tool is built on, and it cannot generate below them.</strong></div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:36px">
+      <p class="p">Think of it the way you'd think of a gifted associate who has studied under you for years. He has learned your voice, your convictions, the way you handle a text. When you hand him your sermon and ask him to help your people walk it out through the week, he doesn't improvise his own theology. He carries <em>yours</em> — faithfully, carefully, and never beyond what you'd say yourself. And you still read everything before it goes out under your name.</p>
+      <p class="p"><strong>That's what this is.</strong> Not a replacement for the shepherd. A tireless associate who never sleeps, never drifts, and never stops carrying your one message into the hundred ordinary moments you could never reach on your own.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 5 — WHAT THIS IS NOT -->
+<section class="pad" style="background:var(--faint)">
+  <div class="max">
+    <span class="kicker reveal">So we're completely clear</span>
+    <h2 class="chapter reveal">What This<br><span>Is Not.</span></h2>
+  </div>
+  <div class="stack reveal">
+    <div class="card dim">
+      <div class="card-label">It is not a replacement for you</div>
+      <div class="card-body">It does not preach. It does not pastor. It does not know your people or sit with them in the hospital. It takes the one thing you can only do once a week and lets it keep working the other six days. You are still the shepherd. This just extends your reach into the week you were never able to touch.</div>
+    </div>
+    <div class="card dim">
+      <div class="card-label">It is not generic AI devotional content</div>
+      <div class="card-body">There are tools that spit out warm, vaguely-biblical filler that could've been written for any church on earth. Your people can feel the difference instantly. This is the opposite: content that comes from <em>your</em> sermon, in <em>your</em> voice, for <em>your</em> congregation. The difference between a form letter and a personal one.</div>
+    </div>
+    <div class="card dim">
+      <div class="card-label">It is not a family-only tool</div>
+      <div class="card-body">Every person gets their own account — the single woman, the widower, the college student who moved away, the online attender three states over. Not just households with kids. The Word reaches every person who heard you, wherever and however they live.</div>
+    </div>
+    <div class="card dim">
+      <div class="card-label">It is not a surveillance system</div>
+      <div class="card-body">When a member asks a hard question anonymously, their identity is stripped before it is ever stored — not hidden, never recorded. The system cannot tell you who asked. That's not a privacy setting you could accidentally turn off. It's built into the architecture. You see their hearts; you never see their names.</div>
+    </div>
+    <div class="card dim">
+      <div class="card-label">It is not a money machine</div>
+      <div class="card-body">One price. Everything included. Based only on how many people you're reaching. No locked features, no add-ons, no per-seat fees, no upsells designed to squeeze you later. Every church gets the whole product from day one.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 6 — THE PASTOR'S PORTAL -->
+<section class="pad">
+  <div class="max">
+    <span class="kicker reveal">The Pastor's Portal — what you see and do</span>
+    <h2 class="chapter reveal">Everything<br>You Need.<br><span>One Place.<br>No Noise.</span></h2>
+    <div class="reveal">
+      <p class="lead">Four tabs. Each does one job. Live in one and ignore the rest, or move through all four. Nothing is required. Everything is there when you reach for it.</p>
+    </div>
+  </div>
+  <div class="max">
+    <div class="stack reveal">
+
+      <div class="card">
+        <div class="card-label">Tab 1 — Study</div>
+        <div class="card-tag">Where the sermon is born</div>
+        <div class="card-body">A private workspace for everything that feeds Sunday. Type a note, paste a thought, record a voice memo from the car, drop a YouTube link or article to pull the transcript, or forward an email straight in. It all organizes into folders by series, fully searchable.<br><br>Underneath, the tool works quietly — surfacing the questions your congregation has been asking, watching so you don't repeat the same illustration twice, holding the thread of a series together from week one to week six. <strong>You just study. It keeps track.</strong></div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Tab 2 — This Week</div>
+        <div class="card-tag">Review, edit, and send the week</div>
+        <div class="card-body">Your eighteen generated pieces, laid out before they reach a single person. At a glance: how many will receive it, your open rate, how many days are ready. One button sends the whole week.<br><br>Want control? Tap into any day, any version — Adult, Teen, Kids. Read it. Change any word. Regenerate anything that missed. <strong>Nothing goes out that you didn't approve.</strong> Want to walk away? One SMS before Monday handles it, and you never open this tab at all.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Tab 3 — Questions</div>
+        <div class="card-tag">What your flock is carrying</div>
+        <div class="card-body">Every anonymous question and prayer your people submit, surfaced here — tagged by campus and day, names permanently gone. This is the tab that will undo you in the best way. The things people would never say in the hallway. The doubt they've carried for years. The marriage that's quietly failing. The faith that's hanging by a thread.<br><br><strong>You'll see what your congregation actually needs to hear next Sunday</strong> — not what you guessed they needed. And the quiet ones, the ones who never raise a hand, finally have a voice.</div>
+      </div>
+
+      <div class="card gold">
+        <div class="card-label">Tab 4 — Shepherd</div>
+        <div class="card-tag">Private. The word that comes back to you.</div>
+        <div class="card-body">The tab no one else in your church will ever see. Two arrivals every week.<br><br><strong>Saturday morning — the briefing.</strong> Before you preach, a letter: everything your congregation carried this week. The phrase that hit hardest. The question nine different people asked without knowing the others asked it too. What they need permission to hear tomorrow. You walk into Sunday already knowing your flock.<br><br><strong>Sunday evening — the word back.</strong> After you've poured out, something returns. A private, pastoral word written from what you just preached — for you. Not analytics. Not a scorecard. The shepherd, for once, getting shepherded. Nobody else ever reads it. It's yours.</div>
+      </div>
+
+    </div>
+
+    <div class="card reveal" style="margin-top:3px;border-left-color:var(--white)">
+      <div class="card-tag" style="color:var(--gold)">Ask Deeper — on every member's daily content</div>
+      <div class="card-body">Every day, every member has a button: <strong>Ask Deeper.</strong> They tap it, type their question, and get an answer in your voice, rooted in Sunday's scripture, instantly — at 11pm when they can't sleep, when you're nowhere near a phone. The tool answers only from what you preached, never beyond it. Anything that signals something serious routes quietly to your Questions tab. <strong>Their pastor, in their pocket, every day — without ever adding a thing to your plate.</strong></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 7 — THE WEEK -->
+<section class="pad" style="background:var(--faint)">
+  <div class="max">
+    <span class="kicker reveal">Monday through Saturday</span>
+    <h2 class="chapter reveal">Six Days.<br><span>Each One<br>Has A Job.</span></h2>
+    <div class="reveal">
+      <p class="lead muted">Not random daily content. A formation arc — the same shape a good disciple-maker would walk someone through, every week, automatically.</p>
+    </div>
+  </div>
+  <div class="days reveal">
+    <div class="day"><div class="day-l"><div class="day-name">MON</div><div class="day-tag">Anchor</div></div><div class="day-body"><strong>Root the week in the text.</strong> Before Monday's noise wins, your people return to Sunday's scripture and the single truth at the center of it. The anchor for everything that follows.</div></div>
+    <div class="day"><div class="day-l"><div class="day-name">TUE</div><div class="day-tag">Study</div></div><div class="day-body"><strong>Go deeper.</strong> The text opens up — context, background, what the first hearers understood, what you didn't have time for on Sunday. A door for the hungry.</div></div>
+    <div class="day"><div class="day-l"><div class="day-name">WED</div><div class="day-tag">Reflect</div></div><div class="day-body"><strong>Make it personal.</strong> Now it gets honest. Questions that won't let them stay abstract. Where is this true in me? Where am I resisting? What is God putting His finger on?</div></div>
+    <div class="day"><div class="day-l"><div class="day-name">THU</div><div class="day-tag">Bridge</div></div><div class="day-body"><strong>Carry it to others.</strong> Formation is never only private. Thursday turns the truth outward — toward the people in their life, the family of God, the ones they're called to love and serve.</div></div>
+    <div class="day"><div class="day-l"><div class="day-name">FRI</div><div class="day-tag">Act</div></div><div class="day-body"><strong>Do something.</strong> One concrete, doable response. Faith that never reaches the hands isn't finished. Friday is where the Word becomes action, however small.</div></div>
+    <div class="day"><div class="day-l"><div class="day-name">SAT</div><div class="day-tag">Prepare</div></div><div class="day-body"><strong>Come back ready.</strong> A prayer, a posture, an arriving-expectant. The thread that began Monday closes here — and the circle is ready to begin again with you.</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 8 — THREE TRACKS -->
+<section class="pad">
+  <div class="max">
+    <span class="kicker reveal">Three voices, one truth</span>
+    <h2 class="chapter reveal">Every Person<br>Gets All Three.<br><span>Always.</span></h2>
+    <div class="reveal">
+      <p class="p">The same scripture. The same week. Written three ways — because the truth lands differently on a 9-year-old, a 15-year-old, and a 50-year-old, and every one of them is in your church.</p>
+      <p class="p"><strong>Every member receives all three versions, every week.</strong> Not filtered by age. The grandmother gets the Kids track so she knows how to talk about Sunday with the grandchildren she watches. The teenager can read the Adult track and rise to it. Formation isn't siloed. The Word reaches everyone, at the depth they can carry, in the language that meets them.</p>
+    </div>
+    <div class="stack reveal">
+      <div class="card"><div class="card-label">Adult</div><div class="card-tag">Full depth — for every member</div><div class="card-body">Written in your voice, carrying your full theological weight. The 40-year believer and the person who walked in for the first time both receive it — and both find it meets them exactly where they are.</div></div>
+      <div class="card"><div class="card-label">Teen</div><div class="card-tag">Honest and direct — ages 13 to 17</div><div class="card-body">Not dumbed down. Not youth-group filler. The same truth, written for the pressure and the questions a teenager actually lives inside. They can tell when an adult is being real with them. This is.</div></div>
+      <div class="card"><div class="card-label">Kids</div><div class="card-tag">Written for the adult who reads it with a child</div><div class="card-body">Never written <em>to</em> a child — written to the parent, grandparent, or mentor reading alongside one. Daily questions, an activity, a bedtime prayer, already done. The 12% of parents who never start finally have a place to start.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 9 — THE SHEPHERD'S THREAD -->
+<section class="pad" style="background:var(--faint)">
+  <div class="max">
+    <span class="kicker gold reveal">For the pastor — and the pastor alone</span>
+    <h2 class="chapter reveal">The Word<br>Comes Back<br><span>To The One<br>Who Pours Out.</span></h2>
+    <div class="reveal">
+      <p class="lead">Who shepherds the shepherd? You give and give and give. Most weeks, nothing comes back.</p>
+      <p class="p">The Shepherd's Thread is the part of this built only for you. Twice a week, privately, it does for you what you spend your life doing for everyone else. Saturday, it tells you what your flock is carrying so you don't walk in blind. Sunday evening, after you've emptied yourself, it sends a word back — written from your own message, pointed at your own heart. <strong>Not a report. A word. The kind you give others and rarely receive.</strong></p>
+      <p class="p">It is seen by no one else. Ever. It is the quiet promise that the person carrying everyone is not, himself, carried by no one.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 10 — REACH -->
+<section class="pad">
+  <div class="max">
+    <span class="kicker reveal">Every member, every format</span>
+    <h2 class="chapter reveal">The Thread<br>Reaches<br><span>Everyone.</span></h2>
+    <div class="reveal">
+      <p class="p">Your congregation isn't one kind of person. The way the Word reaches them shouldn't be either. Each member picks how they receive it — and the 75-year-old without a smartphone is never left behind.</p>
+    </div>
+    <div class="stack reveal">
+      <div class="card dim"><div class="card-label">Push, email, or text</div><div class="card-body">Phone notification straight to that day's content, full email for the inbox-dwellers, or a short powerful excerpt by SMS for the ones who'll read five seconds but not five paragraphs. Delivered at the hour <em>they</em> chose.</div></div>
+      <div class="card dim"><div class="card-label">Audio and print</div><div class="card-body">Read aloud for the commuter and the visually impaired. Printed and hand-delivered for the senior member and the congregation without reliable internet. The thread never breaks because of technology.</div></div>
+      <div class="card dim"><div class="card-label">Any language</div><div class="card-body">The content generates in the language a member needs. The family whose first language isn't English receives the same Word, the same week, with the same care — every morning.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 11 — PRICING -->
+<section class="pad" style="background:var(--faint)">
+  <div class="max">
+    <span class="kicker reveal">Simple pricing</span>
+    <h2 class="chapter reveal">Everything.<br>For Everyone.<br><span>One Price.</span></h2>
+    <div class="reveal">
+      <p class="p">No feature tiers. No add-ons. No per-seat fees. Every church gets everything. The only thing that changes the price is how many people you're reaching — because that's the only thing that should.</p>
+    </div>
+  </div>
+  <div class="max">
+    <div class="prices reveal">
+      <div class="price"><div class="price-size">1 — 500 members</div><div class="price-num">$99</div><div class="price-per">per month · everything included</div><div class="price-body">Every feature. No limits. The price reflects who you're reaching, not what you're allowed to use.</div><a href="index.html#waitlist" class="price-cta">Start Free</a></div>
+      <div class="price feat"><div class="price-size">501 — 2,000 members</div><div class="price-num">$199</div><div class="price-per">per month · everything included</div><div class="price-body">Identical to every plan. A church of 800 gets the same tools as a church of 5,000. No exceptions.</div><a href="index.html#waitlist" class="price-cta">Start Free</a></div>
+      <div class="price"><div class="price-size">2,001+ members</div><div class="price-num">$399</div><div class="price-per">per month · everything included</div><div class="price-body">Everything — plus dedicated onboarding and a monthly strategy call for large, multi-campus churches.</div><a href="index.html#waitlist" class="price-cta">Start Free</a></div>
+    </div>
+    <p class="price-note reveal">First month free. No credit card. <span style="display:block;color:var(--dim);margin-top:6px">Annual billing saves two months. Billing is based on active members — and you see that number before you're ever charged.</span></p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 12 — CLOSE -->
+<section class="final">
+  <div class="final-h reveal">You have been carrying this church alone all week.<br>You don't have to anymore.</div>
+  <div class="final-sub reveal">Free to start. No credit card. Your sermon, taught daily — to every person who heard you.</div>
+  <a href="index.html#waitlist" class="final-btn reveal">Get Early Access</a>
+  <div class="final-verse reveal">"...until Christ is formed in you." — Galatians 4:19</div>
+</section>
+
+<footer>
+  <div>
+    <div class="f-top">The Sunday Thread</div>
+    <div class="f-bottom">Your sermon, taught daily.</div>
+  </div>
+  <div class="f-links">
+    <a href="index.html" class="f-link">Home</a>
+    <a href="#" class="f-link">Privacy</a>
+    <a href="#" class="f-link">Terms</a>
+    <a href="mailto:hello@thesundaythread.org" class="f-link">Contact</a>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
